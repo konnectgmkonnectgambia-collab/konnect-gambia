@@ -4,6 +4,138 @@
 <meta name="google-site-verification" content="6AS2rVI7tBKGEQFZTHXlZz6teCFyRekszp2Bq5QzLzk" />
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KonnectGambia - Find Trusted Businesses Near You</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#f6f9f3;color:#222;font-family:Arial,sans-serif}
+.top{background:#fff;padding:14px 15px;display:flex;justify-content:space-between;align-items:center}
+.top b{font-size:22px;color:#0a4a2a}
+.flag{font-size:28px}
+.hero{padding:22px 15px;text-align:center;background:#fff}
+.hero h1{font-size:32px;color:#0a4a2a;line-height:1.15}
+.hero p{color:#444;margin-top:10px}
+.addbtn{display:inline-block;background:#ff6a00;color:#fff;padding:14px 22px;border-radius:30px;text-decoration:none;font-weight:bold;font-size:18px;margin-top:15px}
+.searchbox{background:#fff;margin:15px;padding:10px;border-radius:12px;display:flex;gap:8px;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.searchbox input{flex:1;border:0;outline:0;font-size:16px;padding:8px}
+.searchbox button{background:#0a7a3a;color:#fff;border:0;padding:10px 16px;border-radius:8px;font-weight:bold}
+.cats{display:flex;gap:8px;overflow:auto;padding:0 15px 10px;white-space:nowrap}
+.cats button{border:1px solid #0a7a3a;background:#fff;color:#0a7a3a;padding:8px 14px;border-radius:20px;font-weight:bold}
+.cats button.active{background:#0a7a3a;color:#fff}
+.plans{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:15px}
+.plan{background:#fff;border:2px solid #0a7a3a;border-radius:12px;padding:14px;position:relative}
+.plan.pop{border-color:#ff6a00;box-shadow:0 4px 14px rgba(255,106,0,.25)}
+.badge{position:absolute;top:-12px;right:10px;background:#0a7a3a;color:#fff;font-size:11px;padding:4px 8px;border-radius:20px;font-weight:bold}
+.plan.pop .badge{background:#ff6a00}
+.plan h3{font-size:16px;color:#0a4a2a}
+.plan .price{font-size:24px;font-weight:bold;color:#0a4a2a;margin:8px 0}
+.plan.pop .price{color:#e85d00}
+.plan p{font-size:13px;color:#444;margin:4px 0}
+.plan button{width:100%;margin-top:10px;background:#0a7a3a;color:#fff;border:0;padding:11px;border-radius:8px;font-weight:bold}
+.plan.pop button{background:#ff6a00}
+.how{background:#0a4a2a;color:#fff;margin:15px;border-radius:12px;padding:18px 12px;text-align:center}
+.how h2{font-size:20px;line-height:1.3}
+.steps{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:8px;background:#fff;color:#222;border-radius:10px;padding:12px;margin-top:12px}
+.step b{display:block;width:30px;height:30px;line-height:30px;border-radius:50%;background:#ff6a00;color:#fff;margin:0 auto 6px}
+.step:nth-child(3) b{background:#0a7a3a}
+.step:nth-child(4) b{background:#0a7a3a}
+.step h4{font-size:13px;color:#0a4a2a}
+.step p{font-size:11px;color:#555}
+.card{background:#fff;margin:12px 15px;padding:15px;border-radius:12px;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.card h3{color:#0a5a2e}
+.card .tag{display:inline-block;background:#e8f5ee;color:#0a7a3a;font-size:12px;padding:3px 8px;border-radius:20px;margin:6px 0}
+.card p{color:#555;font-size:14px;margin:4px 0}
+.call{display:inline-block;margin-top:10px;background:#0a7a3a;color:#fff;padding:10px 18px;border-radius:8px;text-decoration:none;font-weight:bold}
+.form{background:#fff;margin:15px;padding:15px;border-radius:12px}
+.form h3{color:#0a4a2a;margin-bottom:10px}
+.form input,.form select{width:100%;padding:12px;margin:6px 0;border:1px solid #ddd;border-radius:8px;font-size:15px}
+.form button{width:100%;background:#ff6a00;color:#fff;border:0;padding:13px;border-radius:8px;font-weight:bold;font-size:16px}
+.pay{background:#fffbe6;border:2px dashed #ff6a00;margin:15px;padding:15px;border-radius:12px;text-align:center}
+.pay h3{color:#0a4a2a}
+.pay p{font-size:14px;margin:6px 0}
+.footer{background:#0a4a2a;color:#fff;text-align:center;padding:15px;font-size:13px}
+.footer small{opacity:.8}
+</style>
+</head>
+<body>
+<div class="top"><b>🤝 KonnectGambia</b><span class="flag">🇬🇲</span></div>
+<div class="hero"><h1>Find Trusted Businesses Near You</h1><p>Your go-to directory for trusted local businesses across The Gambia.</p><a class="addbtn" href="#add">+ ADD MY BUSINESS — Join Now</a></div>
+
+<div class="searchbox"><input id="search" placeholder="Search... e.g. restaurant, salon, pharmacy" oninput="filterBiz()"><button onclick="filterBiz()">Search</button></div>
+<div class="cats" id="cats">
+<button class="active" onclick="setCat('All',this)">All</button>
+<button onclick="setCat('Restaurant',this)">🍽️ Restaurant</button>
+<button onclick="setCat('Shop',this)">🛍️ Shop</button>
+<button onclick="setCat('Salon',this)">💇 Salon</button>
+<button onclick="setCat('Pharmacy',this)">💊 Pharmacy</button>
+<button onclick="setCat('Mechanic',this)">🔧 Mechanic</button>
+</div>
+<div id="list"></div>
+
+<div class="plans">
+<div class="plan"><span class="badge">STANDARD</span><h3>STANDARD</h3><div class="price">D2,500</div><p>✅ Your business appears on KonnectGambia</p><button onclick="choosePlan('STANDARD - D2,500')">Choose Standard</button></div>
+<div class="plan pop"><span class="badge">POPULAR</span><h3>PROMO</h3><div class="price">D3,500 POPULAR</div><p>✅ Appears + Promoted on top</p><p>✅ Promoted on WhatsApp Status</p><button onclick="choosePlan('PROMO - D3,500')">Choose Promo</button></div>
+</div>
+
+<div class="pay"><h3>💳 Pay With Wave</h3><p><b>1.</b> Send <b>D2,500</b> (Standard) or <b>D3,500</b> (Promo) via <b>Wave</b> to:</p><p style="font-size:22px;font-weight:bold;color:#0a7a3a">+220 833 488 462</p><p>Wave Name: KonnectGambia</p><p><b>2.</b> Screenshot your Wave receipt</p><p><b>3.</b> Fill the form below & send receipt on WhatsApp</p><a href="https://wa.me/220833488462?text=Hi%20KonnectGambia%2C%20I%20paid%20via%20Wave%20for%20my%20listing.%20Here%20is%20my%20receipt." style="display:inline-block;background:#25D366;color:#fff;padding:12px 16px;border-radius:8px;text-decoration:none;font-weight:bold;margin-top:6px">Send Receipt on WhatsApp</a></div>
+
+<div class="how"><h2>How It Works<br>Get Listed in 4 Easy Steps</h2><div class="steps">
+<div class="step"><b>1</b><h4>Sign Up</h4><p>Create your free account</p></div>
+<div class="step"><b>2</b><h4>Add Details</h4><p>Enter business info & photos</p></div>
+<div class="step"><b>3</b><h4>Verify</h4><p>We verify your business details</p></div>
+<div class="step"><b>4</b><h4>Get Found</h4><p>Customers discover & contact you</p></div>
+</div></div>
+
+<div class="form" id="add"><h3>Add My Business — Join Now</h3>
+<input id="bname" placeholder="Business Name">
+<select id="bcat"><option>Restaurant</option><option>Shop</option><option>Salon</option><option>Pharmacy</option><option>Mechanic</option><option>Other</option></select>
+<input id="bloc" placeholder="Location - e.g. Sukuta, Banjul">
+<input id="bphone" placeholder="Phone / WhatsApp - e.g. 220 1234567">
+<select id="bplan"><option>STANDARD - D2,500</option><option>PROMO - D3,500 POPULAR</option></select>
+<select id="bpay"><option>Wave</option><option>Cash</option><option>Orange Money</option><option>QMoney</option><option>Bank Transfer</option></select>
+<button onclick="addBiz()">Add Business Now</button><p id="msg" style="color:#0a7a3a;text-align:center;margin-top:8px"></p></div>
+
+<div class="footer">🌐 www.konnectgambia.gm &nbsp;|&nbsp; 📞 +220 833 488 462 &nbsp;|&nbsp; 📸 @konnect_gambia<br><small>Trusted • Local • Verified • Supporting Gambian Businesses</small></div>
+<script>
+let biz=[
+{name:"Mama's Kitchen",cat:"Restaurant",loc:"Sukuta",phone:"220 1234567",desc:"Delicious local food, benachin & domoda.",plan:"PROMO"},
+{name:"Sukuta Mini Mart",cat:"Shop",loc:"Sukuta",phone:"220 2345678",desc:"Groceries, drinks & household items.",plan:"STANDARD"},
+{name:"Beauty Glow Salon",cat:"Salon",loc:"Serrekunda",phone:"220 3456789",desc:"Hair braiding, nails & makeup.",plan:"PROMO"},
+{name:"City Pharmacy",cat:"Pharmacy",loc:"Banjul",phone:"220 4567890",desc:"Medicines & health products, open daily.",plan:"STANDARD"},
+{name:"Fast Fix Garage",cat:"Mechanic",loc:"Brikama",phone:"220 5678901",desc:"Car repair, oil change & diagnostics.",plan:"STANDARD"},
+{name:"Taste of Gambia Restaurant",cat:"Restaurant",loc:"Kololi",phone:"220 6789012",desc:"Grill, seafood & international dishes.",plan:"PROMO"}
+];
+let currentCat='All';
+function setCat(c,btn){currentCat=c;document.querySelectorAll('.cats button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');filterBiz();}
+function choosePlan(p){document.getElementById('bplan').value=p;document.getElementById('add').scrollIntoView({behavior:'smooth'});}
+function filterBiz(){
+let q=document.getElementById('search').value.toLowerCase();
+let filtered=biz.filter(b=>(currentCat==='All'||b.cat===currentCat)&&(b.name.toLowerCase().includes(q)||b.cat.toLowerCase().includes(q)||b.loc.toLowerCase().includes(q)||b.desc.toLowerCase().includes(q)));
+filtered.sort((a,b)=>(b.plan==='PROMO')-(a.plan==='PROMO'));
+let html='';
+if(filtered.length===0) html='<div class="card"><h3>No results found</h3><p>Try another word, or add your business below.</p></div>';
+filtered.forEach(b=>{
+html+=`<div class="card"><h3>${b.name} ${b.plan==='PROMO'?'⭐':''}</h3><span class="tag">${b.cat} • ${b.loc} • ${b.plan}</span><p>${b.desc}</p><p>📍 ${b.loc} • 💳 Accepts: Wave, Cash</p><a class="call" href="tel:${b.phone.replace(/\s/g,'')}">📞 Call ${b.phone}</a></div>`;
+});
+document.getElementById('list').innerHTML=html;
+}
+function addBiz(){
+let n=document.getElementById('bname').value, c=document.getElementById('bcat').value, l=document.getElementById('bloc').value, p=document.getElementById('bphone').value, pl=document.getElementById('bplan').value, pay=document.getElementById('bpay').value;
+if(!n||!l||!p){document.getElementById('msg').innerText='Please fill all fields.';return;}
+biz.unshift({name:n,cat:c,loc:l,phone:p,desc:'New business in '+l+'. Plan: '+pl+' • Pay via '+pay+'.',plan:pl.includes('PROMO')?'PROMO':'STANDARD'});
+document.getElementById('search').value='';currentCat='All';filterBiz();
+document.getElementById('msg').innerText='✅ Added! Now pay via '+pay+' to +220 833 488 462 and send receipt on WhatsApp to activate.';
+document.getElementById('bname').value='';document.getElementById('bloc').value='';document.getElementById('bphone').value='';
+window.scrollTo({top:0,behavior:'smooth'});
+}
+filterBiz();
+</script>
+</body>
+                                                                                                             </html><!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="google-site-verification" content="6AS2rVI7tBKGEQFZTHXlZz6teCFyRekszp2Bq5QzLzk" />
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>KonnectGambia - Find Trusted Businesses in Gambia</title>
 <meta name="description" content="Find trusted businesses in Gambia - Restaurants, Shops, Salons, Pharmacies, Mechanics in Sukuta, Banjul, Serrekunda.">
 <style>
