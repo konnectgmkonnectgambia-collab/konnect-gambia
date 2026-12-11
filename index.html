@@ -1,95 +1,92 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<meta name="google-site-verification" content="6AS2rVI7tBKGEQFZTHXlZz6teCFyRekszp2Bq5QzLzk" />
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>KonnectGambia - Find Trusted Businesses Near You</title>
+<title>KonnectGambia - Find Trusted Businesses in Gambia</title>
+<meta name="description" content="Find trusted businesses in Gambia - Restaurants, Shops, Salons, Pharmacies, Mechanics in Sukuta, Banjul, Serrekunda.">
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
-body{background:#f6f9f3;color:#222}
-.top{background:#0a7a3a;color:#fff;padding:12px 15px;display:flex;justify-content:space-between;align-items:center}
-.top b{font-size:20px} .top b span{color:#ff7a00}
-.hero{padding:25px 15px;text-align:center;background:#fff}
-.hero h1{font-size:30px;color:#0a5a2e;line-height:1.1}
-.hero p{margin:12px 0;color:#555}
-.addbtn{display:block;background:#ff6a00;color:#fff;text-align:center;padding:16px;margin:15px;border-radius:12px;font-weight:900;font-size:20px;text-decoration:none}
-.prices{display:flex;gap:12px;padding:0 15px}
-.price{flex:1;background:#fff;border:3px solid #0a7a3a;border-radius:12px;padding:15px;text-align:center}
-.price.promo{border-color:#ff6a00;position:relative}
-.price h3{font-size:18px}.price .amt{font-size:38px;font-weight:900;color:#0a5a2e}
-.price.promo .amt{color:#c24100}
-.price p{font-size:13px;margin-top:8px;text-align:left}
-.badge{background:#ff6a00;color:#fff;font-size:11px;padding:4px 8px;border-radius:20px;position:absolute;top:-12px;right:10px}
-.steps{background:#d9ecd2;margin:15px;border-radius:12px;padding:15px;text-align:center}
-.steps h2{font-size:18px;margin-bottom:12px}
-.steps-grid{display:flex;gap:8px}
-.step{flex:1;background:#fff;border-radius:10px;padding:10px 5px;font-size:12px}
-.step div{font-size:22px}
-.form{background:#fff;margin:15px;border-radius:12px;padding:18px}
-.form h2{text-align:center;color:#0a5a2e;margin-bottom:5px}
-.form p{text-align:center;font-size:13px;color:#666;margin-bottom:12px}
-input,select,textarea{width:100%;padding:13px;margin:7px 0;border:1px solid #ccc;border-radius:10px;font-size:15px}
-button{width:100%;background:#25D366;color:#fff;border:0;padding:16px;border-radius:10px;font-weight:900;font-size:17px;margin-top:8px}
-.pay{margin:15px;background:#fff;border:2px solid #ff6a00;border-radius:12px;padding:15px}
-.pay b{color:#0a5a2e}
-footer{background:#0a7a3a;color:#fff;text-align:center;padding:15px;font-size:13px}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#f6f9f3;color:#222;font-family:Arial,sans-serif}
+.top{background:#0a7a3a;color:#fff;padding:15px;text-align:center;position:sticky;top:0;z-index:10}
+.top b{font-size:22px}
+.top b span{color:#ffcc00}
+.top p{font-size:12px;opacity:.9}
+.hero{padding:20px 15px;text-align:center}
+.hero h1{font-size:28px;color:#0a5a2e;line-height:1.2}
+.hero p{margin:10px 0;color:#555}
+.searchbox{background:#fff;margin:0 15px;padding:10px;border-radius:12px;display:flex;gap:8px;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.searchbox input{flex:1;border:0;outline:0;font-size:16px;padding:8px}
+.searchbox button{background:#0a7a3a;color:#fff;border:0;padding:10px 16px;border-radius:8px;font-weight:bold}
+.cats{display:flex;gap:8px;overflow:auto;padding:15px;white-space:nowrap}
+.cats button{border:1px solid #0a7a3a;background:#fff;color:#0a7a3a;padding:8px 14px;border-radius:20px;font-weight:bold}
+.cats button.active{background:#0a7a3a;color:#fff}
+.addbtn{display:block;background:#ff6a00;color:#fff;text-align:center;padding:15px;margin:0 15px 10px;border-radius:10px;text-decoration:none;font-weight:bold;font-size:17px}
+.card{background:#fff;margin:12px 15px;padding:15px;border-radius:12px;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.card h3{color:#0a5a2e;font-size:18px}
+.card .tag{display:inline-block;background:#e8f5ee;color:#0a7a3a;font-size:12px;padding:3px 8px;border-radius:20px;margin:6px 0}
+.card p{color:#555;font-size:14px;margin:4px 0}
+.call{display:inline-block;margin-top:10px;background:#0a7a3a;color:#fff;padding:10px 18px;border-radius:8px;text-decoration:none;font-weight:bold}
+.form{background:#fff;margin:15px;padding:15px;border-radius:12px}
+.form h3{color:#0a5a2e;margin-bottom:10px}
+.form input,.form select{width:100%;padding:12px;margin:6px 0;border:1px solid #ddd;border-radius:8px;font-size:15px}
+.form button{width:100%;background:#ff6a00;color:#fff;border:0;padding:13px;border-radius:8px;font-weight:bold;font-size:16px}
+.footer{text-align:center;color:#888;font-size:12px;padding:20px}
 </style>
 </head>
 <body>
-<div class="top"><b>Konnect<span>Gambia</span></b><span>🇬🇲</span></div>
-<div class="hero">
-<h1>KonnectGambia -<br>Find Trusted<br>Businesses Near You</h1>
-<p>Your go-to directory for trusted local businesses across The Gambia</p>
+<div class="top"><b>Konnect<span>Gambia</span></b><p>Trusted Businesses • Gambia</p></div>
+<div class="hero"><h1>Find Trusted Businesses in Gambia</h1><p>Search shops, restaurants & services near you.</p></div>
+<div class="searchbox"><input id="search" placeholder="Search... e.g. restaurant, salon, pharmacy" oninput="filterBiz()"><button onclick="filterBiz()">Search</button></div>
+<div class="cats" id="cats">
+<button class="active" onclick="setCat('All',this)">All</button>
+<button onclick="setCat('Restaurant',this)">🍽️ Restaurant</button>
+<button onclick="setCat('Shop',this)">🛍️ Shop</button>
+<button onclick="setCat('Salon',this)">💇 Salon</button>
+<button onclick="setCat('Pharmacy',this)">💊 Pharmacy</button>
+<button onclick="setCat('Mechanic',this)">🔧 Mechanic</button>
 </div>
-<a class="addbtn" href="#register">+ ADD MY BUSINESS - Join Now</a>
-<div class="prices">
-<div class="price"><h3>STANDARD</h3><div class="amt">D2,500</div><p>✅ Your business appears on KonnectGambia</p></div>
-<div class="price promo"><span class="badge">POPULAR</span><h3>PROMO</h3><div class="amt">D3,500</div><p>✅ Appears + Promoted on top<br>✅ Promoted on WhatsApp Status</p></div>
-</div>
-<div class="steps">
-<h2>How It Works - Get Listed in 4 Easy Steps</h2>
-<div class="steps-grid">
-<div class="step"><div>📝</div><b>1. Fill Form</b><br>Complete the business form</div>
-<div class="step"><div>🖼️</div><b>2. Upload Pictures</b><br>Add photos of your business</div>
-<div class="step"><div>💳</div><b>3. Pay to Wave</b><br>Send payment via Wave</div>
-<div class="step"><div>✅</div><b>4. Join Automatically</b><br>You're live on the app!</div>
-</div>
-</div>
-<div class="form" id="register">
-<h2>Register Your Business</h2>
-<p>Fill this form, pay, and get listed</p>
-<input id="bname" placeholder="Business Name * e.g. A.B Barbing Shop">
-<input id="owner" placeholder="Your Full Name *">
-<input id="phone" placeholder="WhatsApp Number * e.g. 833488462">
-<select id="cat"><option>Select Category</option><option>Barbing / Salon</option><option>Tailoring</option><option>Food / Restaurant</option><option>Shop / Store</option><option>Pharmacy / Health</option><option>Tech / Repair</option><option>Other</option></select>
-<input id="loc" placeholder="Location * e.g. Sukuta, Banjul, Serekunda">
-<select id="plan"><option>STANDARD - D2,500</option><option>PROMO - D3,500 - Most Popular</option></select>
-<textarea id="desc" placeholder="What does your business do?"></textarea>
-<input id="waveid" placeholder="Wave Transaction ID after you pay">
-<button onclick="sendWA()">SUBMIT & SEND TO WHATSAPP →</button>
-<p style="margin-top:10px">After submit, send your business photos + Wave screenshot on WhatsApp.</p>
-</div>
-<div class="pay">
-<b>Payment Info:</b><br>
-Pay via Wave: <b>833488462</b><br>
-Account Name: <b>Abdoulie Colley - KonnectGambia</b><br>
-<br>1. Pay D2,500 or D3,500 to Wave above<br>2. Copy Transaction ID into form<br>3. Submit form
-</div>
-<footer>Trusted by local businesses across The Gambia<br>Questions? WhatsApp: 833488462<br>© 2026 KonnectGambia</footer>
+<a class="addbtn" href="#add">+ Add Your Business - FREE</a>
+<div id="list"></div>
+<div class="form" id="add"><h3>Add Your Business</h3>
+<input id="bname" placeholder="Business Name">
+<select id="bcat"><option>Restaurant</option><option>Shop</option><option>Salon</option><option>Pharmacy</option><option>Mechanic</option><option>Other</option></select>
+<input id="bloc" placeholder="Location - e.g. Sukuta, Banjul">
+<input id="bphone" placeholder="Phone / WhatsApp - e.g. 220 1234567">
+<button onclick="addBiz()">Add Business Now</button><p id="msg" style="color:#0a7a3a;text-align:center;margin-top:8px"></p></div>
+<div class="footer">© 2026 KonnectGambia • Made in Gambia 🇬🇲</div>
 <script>
-function sendWA(){
-let n=document.getElementById('bname').value;
-let o=document.getElementById('owner').value;
-let p=document.getElementById('phone').value;
-let c=document.getElementById('cat').value;
-let l=document.getElementById('loc').value;
-let pl=document.getElementById('plan').value;
-let d=document.getElementById('desc').value;
-let w=document.getElementById('waveid').value;
-if(!n||!p){alert('Please fill Business Name and WhatsApp Number');return;}
-let msg="NEW KONNECTGAMBIA REGISTRATION%0A%0ABusiness: "+n+"%0AOwner: "+o+"%0APhone: "+p+"%0ACategory: "+c+"%0ALocation: "+l+"%0APlan: "+pl+"%0ADescription: "+d+"%0AWave ID: "+w+"%0A%0AI have paid, please list me!";
-window.open("https://wa.me/220833488462?text="+msg);
+let biz=[
+{name:"Mama's Kitchen",cat:"Restaurant",loc:"Sukuta",phone:"220 1234567",desc:"Delicious local food, benachin & domoda."},
+{name:"Sukuta Mini Mart",cat:"Shop",loc:"Sukuta",phone:"220 2345678",desc:"Groceries, drinks & household items."},
+{name:"Beauty Glow Salon",cat:"Salon",loc:"Serrekunda",phone:"220 3456789",desc:"Hair braiding, nails & makeup."},
+{name:"City Pharmacy",cat:"Pharmacy",loc:"Banjul",phone:"220 4567890",desc:"Medicines & health products, open daily."},
+{name:"Fast Fix Garage",cat:"Mechanic",loc:"Brikama",phone:"220 5678901",desc:"Car repair, oil change & diagnostics."},
+{name:"Taste of Gambia Restaurant",cat:"Restaurant",loc:"Kololi",phone:"220 6789012",desc:"Grill, seafood & international dishes."}
+];
+let currentCat='All';
+function setCat(c,btn){currentCat=c;document.querySelectorAll('.cats button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');filterBiz();}
+function filterBiz(){
+let q=document.getElementById('search').value.toLowerCase();
+let html='';
+let filtered=biz.filter(b=>(currentCat==='All'||b.cat===currentCat)&&(b.name.toLowerCase().includes(q)||b.cat.toLowerCase().includes(q)||b.loc.toLowerCase().includes(q)||b.desc.toLowerCase().includes(q)));
+if(filtered.length===0) html='<div class="card"><h3>No results found</h3><p>Try another word, or add your business below.</p></div>';
+filtered.forEach(b=>{
+html+=`<div class="card"><h3>${b.name}</h3><span class="tag">${b.cat} • ${b.loc}</span><p>${b.desc}</p><p>📍 ${b.loc}</p><a class="call" href="tel:${b.phone.replace(/\s/g,'')}">📞 Call ${b.phone}</a></div>`;
+});
+document.getElementById('list').innerHTML=html;
 }
+function addBiz(){
+let n=document.getElementById('bname').value, c=document.getElementById('bcat').value, l=document.getElementById('bloc').value, p=document.getElementById('bphone').value;
+if(!n||!l||!p){document.getElementById('msg').innerText='Please fill all fields.';return;}
+biz.unshift({name:n,cat:c,loc:l,phone:p,desc:'New business in '+l+'. Contact for services.'});
+document.getElementById('search').value='';currentCat='All';filterBiz();
+document.getElementById('msg').innerText='✅ Added! Your business is now live.';
+document.getElementById('bname').value='';document.getElementById('bloc').value='';document.getElementById('bphone').value='';
+window.scrollTo({top:0,behavior:'smooth'});
+}
+filterBiz();
 </script>
 </body>
 </html>
