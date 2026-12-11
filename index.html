@@ -42,13 +42,15 @@ body{background:#f6f9f3;color:#222;font-family:Arial,sans-serif}
 .step p{font-size:11px;color:#555}
 .card{background:#fff;margin:12px 15px;padding:15px;border-radius:12px;box-shadow:0 2px 8px rgba(0,0,0,.08)}
 .card img{width:100%;height:180px;object-fit:cover;border-radius:10px;margin-bottom:8px}
+.gallery{display:flex;gap:6px;overflow:auto;margin:8px 0}
+.gallery img{width:110px;height:110px;object-fit:cover;border-radius:8px;flex-shrink:0}
 .card h3{color:#0a5a2e}
 .card .tag{display:inline-block;background:#e8f5ee;color:#0a7a3a;font-size:12px;padding:3px 8px;border-radius:20px;margin:6px 0}
 .card p{color:#555;font-size:14px;margin:4px 0}
 .call{display:inline-block;margin-top:10px;background:#0a7a3a;color:#fff;padding:10px 18px;border-radius:8px;text-decoration:none;font-weight:bold}
 .form{background:#fff;margin:15px;padding:15px;border-radius:12px}
 .form h3{color:#0a4a2a;margin-bottom:10px}
-.form input,.form select{width:100%;padding:12px;margin:6px 0;border:1px solid #ddd;border-radius:8px;font-size:15px}
+.form input,.form select,.form textarea{width:100%;padding:12px;margin:6px 0;border:1px solid #ddd;border-radius:8px;font-size:15px}
 .form button{width:100%;background:#ff6a00;color:#fff;border:0;padding:13px;border-radius:8px;font-weight:bold;font-size:16px}
 .pay{background:#fffbe6;border:2px dashed #ff6a00;margin:15px;padding:15px;border-radius:12px;text-align:center}
 .pay h3{color:#0a4a2a}
@@ -60,7 +62,6 @@ body{background:#f6f9f3;color:#222;font-family:Arial,sans-serif}
 <body>
 <div class="top"><b>🤝 KonnectGambia</b><span class="flag">🇬🇲</span></div>
 <div class="hero"><h1>Find Trusted Businesses Near You</h1><p>Your go-to directory for trusted local businesses across The Gambia.</p><a class="addbtn" href="#add">+ ADD MY BUSINESS — Join Now</a></div>
-
 <div class="searchbox"><input id="search" placeholder="Search... e.g. restaurant, salon, pharmacy" oninput="filterBiz()"><button onclick="filterBiz()">Search</button></div>
 <div class="cats" id="cats">
 <button class="active" onclick="setCat('All',this)">All</button>
@@ -71,36 +72,33 @@ body{background:#f6f9f3;color:#222;font-family:Arial,sans-serif}
 <button onclick="setCat('Mechanic',this)">🔧 Mechanic</button>
 </div>
 <div id="list"></div>
-
 <div class="plans">
 <div class="plan"><span class="badge">STANDARD</span><h3>STANDARD</h3><div class="price">D2,500</div><p>✅ Your business appears on KonnectGambia</p><button onclick="choosePlan('STANDARD - D2,500')">Choose Standard</button></div>
-<div class="plan pop"><span class="badge">POPULAR</span><h3>PROMO</h3><div class="price">D3,500 POPULAR</div><p>✅ Appears + Promoted on top</p><p>✅ Promoted on 【entity-WhatsApp¦canonical_name=WhatsApp】 Status</p><button onclick="choosePlan('PROMO - D3,500')">Choose Promo</button></div>
+<div class="plan pop"><span class="badge">POPULAR</span><h3>PROMO</h3><div class="price">D3,500 POPULAR</div><p>✅ Appears + Promoted on top</p><p>✅ Promoted on WhatsApp Status</p><button onclick="choosePlan('PROMO - D3,500')">Choose Promo</button></div>
 </div>
-
-<div class="pay"><h3>💳 Pay With Wave</h3><p><b>1.</b> Send <b>D2,500</b> (Standard) or <b>D3,500</b> (Promo) via <b>Wave</b> to:</p><p style="font-size:22px;font-weight:bold;color:#0a7a3a">+220 833 488 462</p><p>Wave Name: KonnectGambia</p><p><b>2.</b> Screenshot your Wave receipt</p><p><b>3.</b> Fill the form below & send receipt on 【entity-WhatsApp¦canonical_name=WhatsApp】</p><a href="https://wa.me/220833488462?text=Hi%20KonnectGambia%2C%20I%20paid%20via%20Wave%20for%20my%20listing.%20Here%20is%20my%20receipt." style="display:inline-block;background:#25D366;color:#fff;padding:12px 16px;border-radius:8px;text-decoration:none;font-weight:bold;margin-top:6px">Send Receipt on 【entity-WhatsApp¦canonical_name=WhatsApp】</a></div>
-
+<div class="pay"><h3>💳 Pay With Wave</h3><p><b>1.</b> Send <b>D2,500</b> (Standard) or <b>D3,500</b> (Promo) via <b>Wave</b> to:</p><p style="font-size:22px;font-weight:bold;color:#0a7a3a">+220 833 488 462</p><p>Wave Name: KonnectGambia</p><p><b>2.</b> Screenshot your Wave receipt</p><p><b>3.</b> Fill the form below & send receipt on WhatsApp</p><a href="https://wa.me/220833488462?text=Hi%20KonnectGambia%2C%20I%20paid%20via%20Wave%20for%20my%20listing.%20Here%20is%20my%20receipt." style="display:inline-block;background:#25D366;color:#fff;padding:12px 16px;border-radius:8px;text-decoration:none;font-weight:bold;margin-top:6px">Send Receipt on WhatsApp</a></div>
 <div class="how"><h2>How It Works<br>Get Listed in 4 Easy Steps</h2><div class="steps">
 <div class="step"><b>1</b><h4>Sign Up</h4><p>Create your free account</p></div>
 <div class="step"><b>2</b><h4>Add Details</h4><p>Enter business info & photos</p></div>
 <div class="step"><b>3</b><h4>Verify</h4><p>We verify your business details</p></div>
 <div class="step"><b>4</b><h4>Get Found</h4><p>Customers discover & contact you</p></div>
 </div></div>
-
 <div class="form" id="add"><h3>Add My Business — Join Now</h3>
 <input id="bname" placeholder="Business Name">
 <select id="bcat"><option>Restaurant</option><option>Shop</option><option>Salon</option><option>Pharmacy</option><option>Mechanic</option><option>Other</option></select>
 <input id="bloc" placeholder="Location - e.g. Sukuta, Banjul">
-<input id="bphone" placeholder="Phone / 【entity-WhatsApp¦canonical_name=WhatsApp】 - e.g. 220 1234567">
-<label style="font-size:13px;color:#555">📸 Add Business Photo (people will see it):</label>
-<input type="file" id="bphoto" accept="image/*">
+<input id="bphone" placeholder="Phone / WhatsApp - e.g. 220 1234567">
+<textarea id="bdesc" placeholder="What do you do? e.g. wedding flyers, posters, banners..."></textarea>
+<label style="font-size:13px;color:#555">📸 Upload Product Pictures (people will see them):</label>
+<input type="file" id="bphoto" accept="image/*" multiple>
 <select id="bplan"><option>STANDARD - D2,500</option><option>PROMO - D3,500 POPULAR</option></select>
 <select id="bpay"><option>Wave</option><option>Cash</option><option>Orange Money</option><option>QMoney</option><option>Bank Transfer</option></select>
 <button onclick="addBiz()">Add Business Now</button><p id="msg" style="color:#0a7a3a;text-align:center;margin-top:8px"></p></div>
-
 <div class="footer">🌐 www.konnectgambia.gm &nbsp;|&nbsp; 📞 +220 833 488 462 &nbsp;|&nbsp; 📸 @konnect_gambia<br><small>Trusted • Local • Verified • Supporting Gambian Businesses</small></div>
 <script>
+// ONLY REAL BUSINESS - NO FAKES
 let biz=[
-{name:"Mayty's Design",cat:"Shop",loc:"Kubuneh high way",phone:"220 835238119",desc:"Fashion Design - Mayty's Design in Kubuneh high way.",plan:"STANDARD",img:""}
+{name:"Mayty's Design",cat:"Shop",loc:"Kubuneh high way",phone:"220 835238119",desc:"Wedding flyers, posters, banners, flyers, birthday flyers etc.",plan:"STANDARD",img:"",photos:[]}
 ];
 let currentCat='All';
 function setCat(c,btn){currentCat=c;document.querySelectorAll('.cats button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');filterBiz();}
@@ -112,22 +110,28 @@ filtered.sort((a,b)=>(b.plan==='PROMO')-(a.plan==='PROMO'));
 let html='';
 if(filtered.length===0) html='<div class="card"><h3>No results found</h3><p>Try another word, or add your business below.</p></div>';
 filtered.forEach(b=>{
-html+=`<div class="card">${b.img?`<img src="${b.img}">`:''}<h3>${b.name} ${b.plan==='PROMO'?'⭐':''}</h3><span class="tag">${b.cat} • ${b.loc} • ${b.plan}</span><p>${b.desc}</p><p>📍 ${b.loc} • 💳 Accepts: Wave, Cash</p><a class="call" href="tel:${b.phone.replace(/\s/g,'')}">📞 Call ${b.phone}</a></div>`;
+let gal='';
+if(b.photos && b.photos.length>0){gal='<div class="gallery">'+b.photos.map(p=>`<img src="${p}">`).join('')+'</div>';}
+else if(b.img){gal=`<img src="${b.img}">`;}
+html+=`<div class="card">${gal}<h3>${b.name} ${b.plan==='PROMO'?'⭐':''}</h3><span class="tag">${b.cat} • ${b.loc} • ${b.plan}</span><p>${b.desc}</p><p>📍 ${b.loc} • 💳 Accepts: Wave, Cash</p><a class="call" href="tel:${b.phone.replace(/\s/g,'')}">📞 Call ${b.phone}</a></div>`;
 });
 document.getElementById('list').innerHTML=html;
 }
 function addBiz(){
-let n=document.getElementById('bname').value, c=document.getElementById('bcat').value, l=document.getElementById('bloc').value, p=document.getElementById('bphone').value, pl=document.getElementById('bplan').value, pay=document.getElementById('bpay').value;
+let n=document.getElementById('bname').value, c=document.getElementById('bcat').value, l=document.getElementById('bloc').value, p=document.getElementById('bphone').value, d=document.getElementById('bdesc').value, pl=document.getElementById('bplan').value, pay=document.getElementById('bpay').value;
 if(!n||!l||!p){document.getElementById('msg').innerText='Please fill all fields.';return;}
-let file=document.getElementById('bphoto').files[0];
-let doAdd=(imgUrl)=>{
-biz.unshift({name:n,cat:c,loc:l,phone:p,desc:'New business in '+l+'. Plan: '+pl+' • Pay via '+pay+'.',plan:pl.includes('PROMO')?'PROMO':'STANDARD',img:imgUrl||''});
+let files=document.getElementById('bphoto').files;
+let doAdd=(photos)=>{
+biz.unshift({name:n,cat:c,loc:l,phone:p,desc:d||('New business in '+l+'. Plan: '+pl+' • Pay via '+pay+'.'),plan:pl.includes('PROMO')?'PROMO':'STANDARD',img:photos[0]||'',photos:photos});
 document.getElementById('search').value='';currentCat='All';filterBiz();
-document.getElementById('msg').innerText='✅ Added with photo! Now pay via '+pay+' to +220 833 488 462 and send receipt on WhatsApp to activate.';
-document.getElementById('bname').value='';document.getElementById('bloc').value='';document.getElementById('bphone').value='';document.getElementById('bphoto').value='';
+document.getElementById('msg').innerText='✅ Added with '+photos.length+' product photo(s)! Now pay via '+pay+' to +220 833 488 462 and send receipt on WhatsApp to activate.';
+document.getElementById('bname').value='';document.getElementById('bloc').value='';document.getElementById('bphone').value='';document.getElementById('bdesc').value='';document.getElementById('bphoto').value='';
 window.scrollTo({top:0,behavior:'smooth'});
 };
-if(file){let r=new FileReader();r.onload=(e)=>doAdd(e.target.result);r.readAsDataURL(file);} else {doAdd('');}
+if(files.length>0){
+let photos=[];let done=0;
+for(let i=0;i<files.length;i++){let r=new FileReader();r.onload=(e)=>{photos.push(e.target.result);done++;if(done===files.length) doAdd(photos);};r.readAsDataURL(files[i]);}
+} else {doAdd([]);}
 }
 filterBiz();
 </script>
