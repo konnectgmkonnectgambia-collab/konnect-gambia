@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="google-site-verification" content="PASTE-YOUR-OLD-GOOGLE-CODE-HERE">
-<meta name="description" content="KonnectGambia - Find Trusted Businesses in Gambia. Salon, Shop, Restaurant, Tailor, Pharmacy, Mechanic. Trusted Local Verified.">
+<meta name="description" content="KonnectGambia - Find Trusted Businesses in Gambia.">
 <title>KonnectGambia - Find Trusted Businesses in Gambia</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
@@ -77,9 +77,9 @@ footer{text-align:center;padding:20px;color:#777;font-size:13px;line-height:1.7}
 <b>STEP 1:</b> Fill form + Upload Picture<br>
 <b>STEP 2:</b> Pay via Wave to <b>833 488 462</b><br>
 <b>STEP 3:</b> Send receipt on WhatsApp <b>833 488 462</b><br>
-<b>⚠️ AUTOMATIC: No Pay = No Show. PENDING until Admin Approves. Expires after 30 Days.</b>
+<b>⚠️ No Pay = No Show. PENDING until Admin Approves. Expires after 30 Days.</b>
 </div>
-<input id="bName" placeholder="Business Name e.g. Mayty's Design">
+<input id="bName" placeholder="Business Name">
 <input id="bCat" placeholder="Category e.g. Salon, Shop, Restaurant">
 <input id="bLoc" placeholder="Location e.g. Brikama">
 <input id="bPhone" placeholder="Phone / WhatsApp e.g. 220833488462">
@@ -96,16 +96,15 @@ footer{text-align:center;padding:20px;color:#777;font-size:13px;line-height:1.7}
 <h3>Rate a Business</h3>
 <input id="rName" placeholder="Business Name to Rate">
 <select id="rStars"><option value="5">⭐⭐⭐⭐⭐ - Excellent</option><option value="4">⭐⭐⭐⭐ - Very Good</option><option value="3">⭐⭐⭐ - Good</option><option value="2">⭐⭐ - Fair</option><option value="1">⭐ - Poor</option></select>
-<input id="rText" placeholder="Your review e.g. Very trusted, fast service">
+<input id="rText" placeholder="Your review">
 <button onclick="addReview()" style="background:#ff9800">Submit Review</button>
 </div>
 
 <div class="form">
-<h3>Admin Only - Full Control</h3>
+<h3>Admin Only</h3>
 <input id="adminCode" placeholder="Admin Code" type="password">
 <button onclick="showPending()" style="background:#333">Show Pending / All Businesses</button>
 <div id="adminArea"></div>
-<p style="font-size:12px;color:#888;margin-top:8px">Admin Code now: <b>1234</b> - Change it in code after you paste. Search for 1234 in the code and replace with your secret code.</p>
 </div>
 
 <footer>KonnectGambia • www.konnectgambia.gm<br>WhatsApp: 833 488 462 • Wave: 833 488 462<br>© 2026 KonnectGambia - Trusted, Local, Verified</footer>
@@ -114,11 +113,12 @@ footer{text-align:center;padding:20px;color:#777;font-size:13px;line-height:1.7}
 
 <script>
 let favs = JSON.parse(localStorage.getItem('kg_favs')||'[]');
-let businesses = JSON.parse(localStorage.getItem('kg_businesses')||'null') || [
-{name:"Mayty's Design",cat:"Salon",loc:"Brikama",phone:"220835238119",price:"D500",desc:"Hair, nails, makeup - trusted in Brikama. Customers calling every day.",img:"https://via.placeholder.com/600x300/0a7a3d/ffffff?text=Mayty's+Design",plan:"Promo - D3,500",verified:true,approved:true,created:Date.now(),rating:5,reviews:[{stars:5,text:"Very trusted, she is good! - Awa from Brikama"}]},
-{name:"Tomboy Enterprise",cat:"Shop",loc:"Serekunda",phone:"220833488462",price:"D2500",desc:"Clothes, sneakers, Ankara fabric",img:"https://via.placeholder.com/600x300/ff9800/ffffff?text=Tomboy+Enterprise",plan:"Standard - D2,500",verified:true,approved:true,created:Date.now(),rating:4,reviews:[]},
-{name:"A.B Barbing Salon",cat:"Salon",loc:"Kunkujang",phone:"220833488462",price:"D200",desc:"Haircut, beard trim, shave, facial care",img:"https://via.placeholder.com/600x300/333/ffffff?text=A.B+Barbing+Salon",plan:"Standard - D2,500",verified:true,approved:true,created:Date.now(),rating:5,reviews:[]}
-];
+// CLEAN START - NO FAKE BUSINESSES. Only real businesses you approve will show.
+let businesses = JSON.parse(localStorage.getItem('kg_businesses')||'null');
+if(businesses===null){ businesses=[]; }
+// If old fake data is still in phone, clear it once - this removes Tomboy and fake placeholders
+if(businesses.some(b=>b.name && b.name.toLowerCase().includes("tomboy"))){ businesses=businesses.filter(b=>!b.name.toLowerCase().includes("tomboy")); localStorage.setItem('kg_businesses',JSON.stringify(businesses)); }
+
 let cats=["All","Restaurant","Shop","Salon","Pharmacy","Tailor","Mechanic"];
 let activeCat="All";
 let filterDiv=document.getElementById('filters');
@@ -157,10 +157,10 @@ ${b.plan.includes("Promo")?'<span class="topbadge">🔥 PROMO TOP</span>':''}
 <p style="color:#555;margin-top:6px">${b.desc}</p>
 <p style="margin-top:8px"><b>${b.price}</b> • ${b.plan}</p>
 ${exp?'<span class="expired">⚠️ EXPIRED - Renew with D2,500</span>':''}
-<div class="btns"><a class="call" href="tel:${b.phone}">📞 Call</a><a class="wa" href="https://wa.me/${b.phone}?text=Hello, I saw your business on KonnectGambia">💬 WhatsApp</a><a class="share" href="https://wa.me/?text=Check this business on KonnectGambia: ${encodeURIComponent(b.name)} in ${encodeURIComponent(b.loc)} - ${encodeURIComponent(b.desc)}" target="_blank">↗ Share</a></div>
+<div class="btns"><a class="call" href="tel:${b.phone}">📞 Call</a><a class="wa" href="https://wa.me/${b.phone}?text=Hello, I saw your business on KonnectGambia">💬 WhatsApp</a><a class="share" href="https://wa.me/?text=Check this business on KonnectGambia: ${encodeURIComponent(b.name)} in ${encodeURIComponent(b.loc)}" target="_blank">↗ Share</a></div>
 </div></div>`;
 });
-if(!html) html='<p style="text-align:center;padding:20px">No business found. Try another search.</p>';
+if(!html) html='<p style="text-align:center;padding:20px">No businesses yet. Be the first to join KonnectGambia.<br><br><a href="#add" style="background:#0a7a3d;color:#fff;padding:12px 20px;border-radius:10px;text-decoration:none;font-weight:bold">+ Add Your Business</a></p>';
 document.getElementById('list').innerHTML=html;
 }
 function toggleFav(name){ if(favs.includes(name)) favs=favs.filter(f=>f!==name); else favs.push(name); save(); render(); }
@@ -179,14 +179,15 @@ function closeModal(){document.getElementById('modal').style.display="none"}
 function addReview(){
 let n=document.getElementById('rName').value, s=parseInt(document.getElementById('rStars').value), t=document.getElementById('rText').value;
 let b=businesses.find(x=>x.name.toLowerCase()===n.toLowerCase());
-if(!b){alert("Business not found. Type exact name e.g. Mayty's Design");return}
+if(!b){alert("Business not found. Type exact name.");return}
 if(!b.reviews) b.reviews=[]; b.reviews.push({stars:s,text:t||"Good business"}); b.rating=s; save(); render(); alert("Thank you! Review added.");}
 function addBusiness(){
 let n=document.getElementById('bName').value, c=document.getElementById('bCat').value, l=document.getElementById('bLoc').value, p=document.getElementById('bPhone').value, pr=document.getElementById('bPrice').value, d=document.getElementById('bDesc').value, imgLink=document.getElementById('bImg').value, plan=document.getElementById('bPlan').value;
 if(!n||!p){alert("Please enter Business Name and Phone");return}
 let file=document.getElementById('bFile').files[0];
 let doSave=(img)=>{
-businesses.push({name:n,cat:c||"Shop",loc:l||"Gambia",phone:p.replace(/[^0-9]/g,''),price:pr||"D0",desc:d,img:img||"https://via.placeholder.com/600x300/0a7a3d/ffffff?text="+encodeURIComponent(n),plan:plan,verified:false,approved:false,created:Date.now(),rating:5,reviews:[]});
+if(!img){alert("Please upload a real picture of your business.");return}
+businesses.push({name:n,cat:c||"Shop",loc:l||"Gambia",phone:p.replace(/[^0-9]/g,''),price:pr||"D0",desc:d,img:img,plan:plan,verified:false,approved:false,created:Date.now(),rating:5,reviews:[]});
 save(); render();
 let msg=`Hello KonnectGambia, I want to list my business. Name: ${n}, Category: ${c}, Location: ${l}, Phone: ${p}, Plan: ${plan}. I have paid via Wave to 833 488 462. Here is my receipt. Please approve me.`;
 window.open("https://wa.me/220833488462?text="+encodeURIComponent(msg),"_blank");
@@ -197,6 +198,7 @@ if(file){ let r=new FileReader(); r.onload=e=>doSave(e.target.result); r.readAsD
 function showPending(){
 if(document.getElementById('adminCode').value!=="1234"){alert("Wrong admin code");return}
 let html="<h4 style='margin-top:10px'>All Businesses - Admin Control</h4>";
+if(!businesses.length) html+="<p>No businesses yet.</p>";
 businesses.forEach((b,i)=>{
 html+=`<div style="border:1px solid #ddd;padding:10px;border-radius:10px;margin:8px 0"><b>${b.name}</b> - ${b.loc} - ${b.phone} - ${b.plan} - ${b.approved?"✅ APPROVED":"⏳ PENDING"} ${isExpired(b)?"⚠️ EXPIRED":""}<br>
 <button onclick="approve(${i})" style="background:#0a7a3d;color:white;padding:8px 12px;border:none;border-radius:8px;margin-top:6px;width:auto">Approve ✔</button>
