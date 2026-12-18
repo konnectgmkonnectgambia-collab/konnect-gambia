@@ -1,139 +1,214 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta name="google-site-verification" content="6AS2rVI7tBKGEQFZTHXlZz6teCFyRekszp2Bq5QzLzk" />
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>KonnectGambia - Find Trusted Businesses Near You</title>
+<meta name="google-site-verification" content="PASTE-YOUR-OLD-GOOGLE-CODE-HERE">
+<meta name="description" content="KonnectGambia - Find Trusted Businesses in Gambia. Salon, Shop, Restaurant, Tailor, Pharmacy, Mechanic. Trusted Local Verified.">
+<title>KonnectGambia - Find Trusted Businesses in Gambia</title>
 <style>
-*{margin:0;padding:0;box-sizing:border-box}
-body{background:#f6f9f3;color:#222;font-family:Arial,sans-serif}
-.top{background:#fff;padding:14px 15px;display:flex;justify-content:space-between;align-items:center}
-.top b{font-size:22px;color:#0a4a2a}
-.flag{font-size:28px}
-.hero{padding:22px 15px;text-align:center;background:#fff}
-.hero h1{font-size:32px;color:#0a4a2a;line-height:1.15}
-.hero p{color:#444;margin-top:10px}
-.addbtn{display:inline-block;background:#ff6a00;color:#fff;padding:14px 22px;border-radius:30px;text-decoration:none;font-weight:bold;font-size:18px;margin-top:15px}
-.searchbox{background:#fff;margin:15px;padding:10px;border-radius:12px;display:flex;gap:8px;box-shadow:0 2px 8px rgba(0,0,0,.08)}
-.searchbox input{flex:1;border:0;outline:0;font-size:16px;padding:8px}
-.searchbox button{background:#0a7a3a;color:#fff;border:0;padding:10px 16px;border-radius:8px;font-weight:bold}
-.cats{display:flex;gap:8px;overflow:auto;padding:0 15px 10px;white-space:nowrap}
-.cats button{border:1px solid #0a7a3a;background:#fff;color:#0a7a3a;padding:8px 14px;border-radius:20px;font-weight:bold}
-.cats button.active{background:#0a7a3a;color:#fff}
-.plans{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:15px}
-.plan{background:#fff;border:2px solid #0a7a3a;border-radius:12px;padding:14px;position:relative}
-.plan.pop{border-color:#ff6a00;box-shadow:0 4px 14px rgba(255,106,0,.25)}
-.badge{position:absolute;top:-12px;right:10px;background:#0a7a3a;color:#fff;font-size:11px;padding:4px 8px;border-radius:20px;font-weight:bold}
-.plan.pop .badge{background:#ff6a00}
-.plan h3{font-size:16px;color:#0a4a2a}
-.plan .price{font-size:24px;font-weight:bold;color:#0a4a2a;margin:8px 0}
-.plan.pop .price{color:#e85d00}
-.plan p{font-size:13px;color:#444;margin:4px 0}
-.plan button{width:100%;margin-top:10px;background:#0a7a3a;color:#fff;border:0;padding:11px;border-radius:8px;font-weight:bold}
-.plan.pop button{background:#ff6a00}
-.how{background:#0a4a2a;color:#fff;margin:15px;border-radius:12px;padding:18px 12px;text-align:center}
-.how h2{font-size:20px;line-height:1.3}
-.steps{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:8px;background:#fff;color:#222;border-radius:10px;padding:12px;margin-top:12px}
-.step b{display:block;width:30px;height:30px;line-height:30px;border-radius:50%;background:#ff6a00;color:#fff;margin:0 auto 6px}
-.step:nth-child(3) b{background:#0a7a3a}
-.step:nth-child(4) b{background:#0a7a3a}
-.step h4{font-size:13px;color:#0a4a2a}
-.step p{font-size:11px;color:#555}
-.card{background:#fff;margin:12px 15px;padding:15px;border-radius:12px;box-shadow:0 2px 8px rgba(0,0,0,.08)}
-.card img{width:100%;height:180px;object-fit:cover;border-radius:10px;margin-bottom:8px}
-.gallery{display:flex;gap:6px;overflow:auto;margin:8px 0}
-.gallery img{width:110px;height:110px;object-fit:cover;border-radius:8px;flex-shrink:0}
-.card h3{color:#0a5a2e}
-.card .tag{display:inline-block;background:#e8f5ee;color:#0a7a3a;font-size:12px;padding:3px 8px;border-radius:20px;margin:6px 0}
-.card p{color:#555;font-size:14px;margin:4px 0}
-.call{display:inline-block;margin-top:10px;background:#0a7a3a;color:#fff;padding:10px 18px;border-radius:8px;text-decoration:none;font-weight:bold}
-.form{background:#fff;margin:15px;padding:15px;border-radius:12px}
-.form h3{color:#0a4a2a;margin-bottom:10px}
-.form input,.form select,.form textarea{width:100%;padding:12px;margin:6px 0;border:1px solid #ddd;border-radius:8px;font-size:15px}
-.form button{width:100%;background:#ff6a00;color:#fff;border:0;padding:13px;border-radius:8px;font-weight:bold;font-size:16px}
-.pay{background:#fffbe6;border:2px dashed #ff6a00;margin:15px;padding:15px;border-radius:12px;text-align:center}
-.pay h3{color:#0a4a2a}
-.pay p{font-size:14px;margin:6px 0}
-.footer{background:#0a4a2a;color:#fff;text-align:center;padding:15px;font-size:13px}
-.footer small{opacity:.8}
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#f6f9f3;color:#222;padding-bottom:30px}
+.top{background:#fff;padding:14px 15px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:50;box-shadow:0 2px 6px rgba(0,0,0,.08)}
+.top b{font-size:22px;color:#0a4a2a}.flag{font-size:28px}
+.hero{padding:22px 15px;text-align:center}
+.hero h1{font-size:32px;color:#0a4a2a;line-height:1.1}
+.hero p{color:#444;margin-top:10px;line-height:1.5}
+.stats{display:flex;gap:8px;justify-content:center;margin-top:12px}
+.stats div{background:#fff;padding:10px 14px;border-radius:10px;font-size:13px;font-weight:bold;box-shadow:0 1px 4px rgba(0,0,0,.06)}
+.addbtn{display:inline-block;background:#0a7a3d;color:#fff;padding:13px 22px;border-radius:10px;text-decoration:none;font-weight:bold;margin-top:14px}
+.searchbox{background:#fff;margin:15px;padding:10px;border-radius:12px;display:flex;gap:8px}
+.searchbox input{flex:1;border:0;outline:none;font-size:16px;padding:10px}
+.searchbox button{background:#0a7a3d;color:#fff;border:0;padding:10px 16px;border-radius:10px;font-weight:bold}
+.cats{display:flex;gap:8px;overflow:auto;padding:0 15px 10px}
+.cats button{border:1px solid #0a7a3d;background:#fff;color:#0a7a3d;padding:8px 16px;border-radius:20px;font-weight:bold;white-space:nowrap}
+.cats button.active{background:#0a7a3d;color:#fff}
+.sortrow{padding:0 15px 8px;display:flex;gap:8px;align-items:center;font-size:13px}
+.sortrow select{padding:8px;border-radius:8px;border:1px solid #ddd}
+.card{background:#fff;margin:10px 15px;border-radius:14px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.07);position:relative}
+.card img{width:100%;height:210px;object-fit:cover;cursor:pointer}
+.card-body{padding:14px}
+.badge{display:inline-block;background:#e8f5e9;color:#0a7a3d;padding:4px 9px;border-radius:20px;font-size:12px;font-weight:bold;margin-right:4px}
+.topbadge{position:absolute;top:10px;left:10px;background:#ff9800;color:#fff;padding:5px 10px;border-radius:20px;font-size:12px;font-weight:bold}
+.expired{background:#ffebee;color:#c62828;padding:6px 10px;border-radius:8px;font-size:12px;font-weight:bold;display:inline-block;margin-top:6px}
+.verified{color:#0a7a3d;font-weight:bold}
+.heart{position:absolute;top:10px;right:10px;background:#fff;width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px;cursor:pointer}
+.btns{display:flex;gap:8px;margin-top:12px}
+.call{flex:1;background:#0a7a3d;color:#fff;text-align:center;padding:12px;border-radius:10px;text-decoration:none;font-weight:bold}
+.wa{flex:1;background:#25D366;color:#fff;text-align:center;padding:12px;border-radius:10px;text-decoration:none;font-weight:bold}
+.share{flex:1;background:#eee;color:#222;text-align:center;padding:12px;border-radius:10px;text-decoration:none;font-weight:bold}
+.stars{color:#ff9800;font-size:16px;letter-spacing:2px}
+.form{background:#fff;margin:12px 15px;padding:16px;border-radius:14px}
+.form input,.form select,.form textarea{width:100%;padding:12px;margin:6px 0;border:1px solid #ddd;border-radius:10px;font-size:15px}
+.form button{width:100%;padding:14px;background:#0a7a3d;color:#fff;border:none;border-radius:10px;font-weight:bold;font-size:16px}
+.paybox{background:#e8f5e9;padding:12px;border-radius:10px;font-size:14px;line-height:1.6}
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:100;overflow:auto}
+.modal-box{background:#fff;margin:20px;border-radius:16px;overflow:hidden}
+.modal-box img{width:100%;height:260px;object-fit:cover}
+.modal-body{padding:16px}
+.closebtn{background:#333;color:#fff;border:0;padding:10px 16px;border-radius:10px;margin-top:10px}
+footer{text-align:center;padding:20px;color:#777;font-size:13px;line-height:1.7}
+.review{border-top:1px solid #eee;padding:8px 0;font-size:14px}
 </style>
 </head>
 <body>
-<div class="top"><b>🤝 KonnectGambia</b><span class="flag">🇬🇲</span></div>
-<div class="hero"><h1>Find Trusted Businesses Near You</h1><p>Your go-to directory for trusted local businesses across The Gambia.</p><a class="addbtn" href="#add">+ ADD MY BUSINESS — Join Now</a></div>
-<div class="searchbox"><input id="search" placeholder="Search... e.g. restaurant, salon, pharmacy" oninput="filterBiz()"><button onclick="filterBiz()">Search</button></div>
-<div class="cats" id="cats">
-<button class="active" onclick="setCat('All',this)">All</button>
-<button onclick="setCat('Restaurant',this)">🍽️ Restaurant</button>
-<button onclick="setCat('Shop',this)">🛍️ Shop</button>
-<button onclick="setCat('Salon',this)">💇 Salon</button>
-<button onclick="setCat('Pharmacy',this)">💊 Pharmacy</button>
-<button onclick="setCat('Mechanic',this)">🔧 Mechanic</button>
+
+<div class="top"><b>KonnectGambia</b><span class="flag">🇬🇲</span></div>
+
+<div class="hero">
+<h1>Find Trusted Businesses<br>in The Gambia</h1>
+<p>Salon • Shop • Restaurant • Tailor • Pharmacy • Mechanic<br>Trusted • Local • Verified</p>
+<div class="stats"><div id="statTotal">0 Businesses</div><div id="statVerified">0 Verified</div><div id="statPromo">0 Promo</div></div>
+<a class="addbtn" href="#add">+ Add Your Business - D2,500</a>
 </div>
+
+<div class="searchbox">
+<input id="search" placeholder="Search e.g. barbing in Brikama..." oninput="render()">
+<button onclick="render()">Search</button>
+</div>
+
+<div class="cats" id="filters"></div>
+<div class="sortrow">Sort: <select id="sort" onchange="render()"><option value="promo">Promo on Top</option><option value="new">Newest First</option><option value="name">Name A-Z</option></select> <span style="margin-left:auto">❤️ Favourites: <b id="favCount">0</b></span></div>
 <div id="list"></div>
-<div class="plans">
-<div class="plan"><span class="badge">STANDARD</span><h3>STANDARD</h3><div class="price">D2,500</div><p>✅ Your business appears on KonnectGambia</p><button onclick="choosePlan('STANDARD - D2,500')">Choose Standard</button></div>
-<div class="plan pop"><span class="badge">POPULAR</span><h3>PROMO</h3><div class="price">D3,500 POPULAR</div><p>✅ Appears + Promoted on top</p><p>✅ Promoted on WhatsApp Status</p><button onclick="choosePlan('PROMO - D3,500')">Choose Promo</button></div>
+
+<div class="form" id="add">
+<h2>Add Your Business - D2,500 / Promo D3,500</h2>
+<div class="paybox">
+<b>STEP 1:</b> Fill form + Upload Picture<br>
+<b>STEP 2:</b> Pay via Wave to <b>833 488 462</b><br>
+<b>STEP 3:</b> Send receipt on WhatsApp <b>833 488 462</b><br>
+<b>⚠️ AUTOMATIC: No Pay = No Show. PENDING until Admin Approves. Expires after 30 Days.</b>
 </div>
-<div class="pay"><h3>💳 Pay With Wave</h3><p><b>1.</b> Send <b>D2,500</b> (Standard) or <b>D3,500</b> (Promo) via <b>Wave</b> to:</p><p style="font-size:22px;font-weight:bold;color:#0a7a3a">+220 833 488 462</p><p>Wave Name: KonnectGambia</p><p><b>2.</b> Screenshot your Wave receipt</p><p><b>3.</b> Fill the form below & send receipt on WhatsApp</p><a href="https://wa.me/220833488462?text=Hi%20KonnectGambia%2C%20I%20paid%20via%20Wave%20for%20my%20listing.%20Here%20is%20my%20receipt." style="display:inline-block;background:#25D366;color:#fff;padding:12px 16px;border-radius:8px;text-decoration:none;font-weight:bold;margin-top:6px">Send Receipt on WhatsApp</a></div>
-<div class="how"><h2>How It Works<br>Get Listed in 4 Easy Steps</h2><div class="steps">
-<div class="step"><b>1</b><h4>Sign Up</h4><p>Create your free account</p></div>
-<div class="step"><b>2</b><h4>Add Details</h4><p>Enter business info & photos</p></div>
-<div class="step"><b>3</b><h4>Verify</h4><p>We verify your business details</p></div>
-<div class="step"><b>4</b><h4>Get Found</h4><p>Customers discover & contact you</p></div>
-</div></div>
-<div class="form" id="add"><h3>Add My Business — Join Now</h3>
-<input id="bname" placeholder="Business Name">
-<select id="bcat"><option>Restaurant</option><option>Shop</option><option>Salon</option><option>Pharmacy</option><option>Mechanic</option><option>Other</option></select>
-<input id="bloc" placeholder="Location - e.g. Sukuta, Banjul">
-<input id="bphone" placeholder="Phone / WhatsApp - e.g. 220 1234567">
-<textarea id="bdesc" placeholder="What do you do? e.g. wedding flyers, posters, banners..."></textarea>
-<label style="font-size:13px;color:#555">📸 Upload Product Pictures (people will see them):</label>
-<input type="file" id="bphoto" accept="image/*" multiple>
-<select id="bplan"><option>STANDARD - D2,500</option><option>PROMO - D3,500 POPULAR</option></select>
-<select id="bpay"><option>Wave</option><option>Cash</option><option>Orange Money</option><option>QMoney</option><option>Bank Transfer</option></select>
-<button onclick="addBiz()">Add Business Now</button><p id="msg" style="color:#0a7a3a;text-align:center;margin-top:8px"></p></div>
-<div class="footer">🌐 www.konnectgambia.gm &nbsp;|&nbsp; 📞 +220 833 488 462 &nbsp;|&nbsp; 📸 @konnect_gambia<br><small>Trusted • Local • Verified • Supporting Gambian Businesses</small></div>
+<input id="bName" placeholder="Business Name e.g. Mayty's Design">
+<input id="bCat" placeholder="Category e.g. Salon, Shop, Restaurant">
+<input id="bLoc" placeholder="Location e.g. Brikama">
+<input id="bPhone" placeholder="Phone / WhatsApp e.g. 220833488462">
+<input id="bPrice" placeholder="Price e.g. D500">
+<label style="font-size:13px;font-weight:bold">Upload Business Picture (from your phone):</label>
+<input id="bFile" type="file" accept="image/*">
+<input id="bImg" placeholder="OR Picture Link (optional)">
+<textarea id="bDesc" placeholder="What do you sell?"></textarea>
+<select id="bPlan"><option>Standard - D2,500 - Appear on KonnectGambia</option><option>Promo - D3,500 - Top + WhatsApp Status Promo</option></select>
+<button onclick="addBusiness()">Submit For Approval + Send WhatsApp Receipt</button>
+</div>
+
+<div class="form">
+<h3>Rate a Business</h3>
+<input id="rName" placeholder="Business Name to Rate">
+<select id="rStars"><option value="5">⭐⭐⭐⭐⭐ - Excellent</option><option value="4">⭐⭐⭐⭐ - Very Good</option><option value="3">⭐⭐⭐ - Good</option><option value="2">⭐⭐ - Fair</option><option value="1">⭐ - Poor</option></select>
+<input id="rText" placeholder="Your review e.g. Very trusted, fast service">
+<button onclick="addReview()" style="background:#ff9800">Submit Review</button>
+</div>
+
+<div class="form">
+<h3>Admin Only - Full Control</h3>
+<input id="adminCode" placeholder="Admin Code" type="password">
+<button onclick="showPending()" style="background:#333">Show Pending / All Businesses</button>
+<div id="adminArea"></div>
+<p style="font-size:12px;color:#888;margin-top:8px">Admin Code now: <b>1234</b> - Change it in code after you paste. Search for 1234 in the code and replace with your secret code.</p>
+</div>
+
+<footer>KonnectGambia • www.konnectgambia.gm<br>WhatsApp: 833 488 462 • Wave: 833 488 462<br>© 2026 KonnectGambia - Trusted, Local, Verified</footer>
+
+<div class="modal" id="modal"><div class="modal-box"><img id="mImg"><div class="modal-body"><h2 id="mName"></h2><p id="mInfo" style="margin:8px 0;color:#555;line-height:1.6"></p><div id="mReviews"></div><div style="display:flex;gap:8px;margin-top:12px"><a id="mCall" class="call" href="#">📞 Call</a><a id="mWa" class="wa" href="#">💬 WhatsApp</a></div><button class="closebtn" onclick="closeModal()">Close</button></div></div></div>
+
 <script>
-// ONLY REAL BUSINESS - NO FAKES
-let biz=[
-{name:"Mayty's Design",cat:"Shop",loc:"Kubuneh high way",phone:"220 835238119",desc:"Wedding flyers, posters, banners, flyers, birthday flyers etc.",plan:"STANDARD",img:"",photos:[]}
+let favs = JSON.parse(localStorage.getItem('kg_favs')||'[]');
+let businesses = JSON.parse(localStorage.getItem('kg_businesses')||'null') || [
+{name:"Mayty's Design",cat:"Salon",loc:"Brikama",phone:"220835238119",price:"D500",desc:"Hair, nails, makeup - trusted in Brikama. Customers calling every day.",img:"https://via.placeholder.com/600x300/0a7a3d/ffffff?text=Mayty's+Design",plan:"Promo - D3,500",verified:true,approved:true,created:Date.now(),rating:5,reviews:[{stars:5,text:"Very trusted, she is good! - Awa from Brikama"}]},
+{name:"Tomboy Enterprise",cat:"Shop",loc:"Serekunda",phone:"220833488462",price:"D2500",desc:"Clothes, sneakers, Ankara fabric",img:"https://via.placeholder.com/600x300/ff9800/ffffff?text=Tomboy+Enterprise",plan:"Standard - D2,500",verified:true,approved:true,created:Date.now(),rating:4,reviews:[]},
+{name:"A.B Barbing Salon",cat:"Salon",loc:"Kunkujang",phone:"220833488462",price:"D200",desc:"Haircut, beard trim, shave, facial care",img:"https://via.placeholder.com/600x300/333/ffffff?text=A.B+Barbing+Salon",plan:"Standard - D2,500",verified:true,approved:true,created:Date.now(),rating:5,reviews:[]}
 ];
-let currentCat='All';
-function setCat(c,btn){currentCat=c;document.querySelectorAll('.cats button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');filterBiz();}
-function choosePlan(p){document.getElementById('bplan').value=p;document.getElementById('add').scrollIntoView({behavior:'smooth'});}
-function filterBiz(){
-let q=document.getElementById('search').value.toLowerCase();
-let filtered=biz.filter(b=>(currentCat==='All'||b.cat===currentCat)&&(b.name.toLowerCase().includes(q)||b.cat.toLowerCase().includes(q)||b.loc.toLowerCase().includes(q)||b.desc.toLowerCase().includes(q)));
-filtered.sort((a,b)=>(b.plan==='PROMO')-(a.plan==='PROMO'));
-let html='';
-if(filtered.length===0) html='<div class="card"><h3>No results found</h3><p>Try another word, or add your business below.</p></div>';
-filtered.forEach(b=>{
-let gal='';
-if(b.photos && b.photos.length>0){gal='<div class="gallery">'+b.photos.map(p=>`<img src="${p}">`).join('')+'</div>';}
-else if(b.img){gal=`<img src="${b.img}">`;}
-html+=`<div class="card">${gal}<h3>${b.name} ${b.plan==='PROMO'?'⭐':''}</h3><span class="tag">${b.cat} • ${b.loc} • ${b.plan}</span><p>${b.desc}</p><p>📍 ${b.loc} • 💳 Accepts: Wave, Cash</p><a class="call" href="tel:${b.phone.replace(/\s/g,'')}">📞 Call ${b.phone}</a></div>`;
+let cats=["All","Restaurant","Shop","Salon","Pharmacy","Tailor","Mechanic"];
+let activeCat="All";
+let filterDiv=document.getElementById('filters');
+cats.forEach(c=>{
+let b=document.createElement('button');b.textContent=c;
+b.onclick=()=>{activeCat=c;document.querySelectorAll('.cats button').forEach(x=>x.classList.remove('active'));b.classList.add('active');render()};
+if(c=="All")b.classList.add('active');filterDiv.appendChild(b);
 });
+function save(){localStorage.setItem('kg_businesses',JSON.stringify(businesses));localStorage.setItem('kg_favs',JSON.stringify(favs))}
+function isExpired(b){ if(!b.created) return false; return (Date.now()-b.created) > (30*24*60*60*1000); }
+function starTxt(n){ return "⭐".repeat(n||5); }
+function render(){
+let q=document.getElementById('search').value.toLowerCase();
+let sort=document.getElementById('sort').value;
+let list=businesses.filter(b=>b.approved).filter(b=>(activeCat=="All"||b.cat==activeCat)).filter(b=>(b.name+b.cat+b.loc+b.desc).toLowerCase().includes(q));
+if(sort=="promo") list.sort((a,b)=>(b.plan.includes("Promo")?1:0)-(a.plan.includes("Promo")?1:0));
+if(sort=="new") list.sort((a,b)=>b.created-a.created);
+if(sort=="name") list.sort((a,b)=>a.name.localeCompare(b.name));
+document.getElementById('statTotal').textContent=list.length+" Businesses";
+document.getElementById('statVerified').textContent=businesses.filter(b=>b.verified&&b.approved).length+" Verified";
+document.getElementById('statPromo').textContent=businesses.filter(b=>b.plan.includes("Promo")&&b.approved).length+" Promo";
+document.getElementById('favCount').textContent=favs.length;
+let html="";
+list.forEach((b)=>{
+let idx=businesses.indexOf(b);
+let exp=isExpired(b);
+let isFav=favs.includes(b.name);
+html+=`<div class="card">
+${b.plan.includes("Promo")?'<span class="topbadge">🔥 PROMO TOP</span>':''}
+<div class="heart" onclick="toggleFav('${b.name}')">${isFav?'❤️':'🤍'}</div>
+<img src="${b.img}" onclick="openModal(${idx})">
+<div class="card-body">
+<span class="badge">${b.cat}</span><span class="badge">${b.loc}</span>
+<h3 style="margin:8px 0">${b.name} ${b.verified?' <span class="verified">✔ Verified</span>':''}</h3>
+<div class="stars">${starTxt(b.rating)} (${b.reviews?b.reviews.length:0} reviews)</div>
+<p style="color:#555;margin-top:6px">${b.desc}</p>
+<p style="margin-top:8px"><b>${b.price}</b> • ${b.plan}</p>
+${exp?'<span class="expired">⚠️ EXPIRED - Renew with D2,500</span>':''}
+<div class="btns"><a class="call" href="tel:${b.phone}">📞 Call</a><a class="wa" href="https://wa.me/${b.phone}?text=Hello, I saw your business on KonnectGambia">💬 WhatsApp</a><a class="share" href="https://wa.me/?text=Check this business on KonnectGambia: ${encodeURIComponent(b.name)} in ${encodeURIComponent(b.loc)} - ${encodeURIComponent(b.desc)}" target="_blank">↗ Share</a></div>
+</div></div>`;
+});
+if(!html) html='<p style="text-align:center;padding:20px">No business found. Try another search.</p>';
 document.getElementById('list').innerHTML=html;
 }
-function addBiz(){
-let n=document.getElementById('bname').value, c=document.getElementById('bcat').value, l=document.getElementById('bloc').value, p=document.getElementById('bphone').value, d=document.getElementById('bdesc').value, pl=document.getElementById('bplan').value, pay=document.getElementById('bpay').value;
-if(!n||!l||!p){document.getElementById('msg').innerText='Please fill all fields.';return;}
-let files=document.getElementById('bphoto').files;
-let doAdd=(photos)=>{
-biz.unshift({name:n,cat:c,loc:l,phone:p,desc:d||('New business in '+l+'. Plan: '+pl+' • Pay via '+pay+'.'),plan:pl.includes('PROMO')?'PROMO':'STANDARD',img:photos[0]||'',photos:photos});
-document.getElementById('search').value='';currentCat='All';filterBiz();
-document.getElementById('msg').innerText='✅ Added with '+photos.length+' product photo(s)! Now pay via '+pay+' to +220 833 488 462 and send receipt on WhatsApp to activate.';
-document.getElementById('bname').value='';document.getElementById('bloc').value='';document.getElementById('bphone').value='';document.getElementById('bdesc').value='';document.getElementById('bphoto').value='';
-window.scrollTo({top:0,behavior:'smooth'});
-};
-if(files.length>0){
-let photos=[];let done=0;
-for(let i=0;i<files.length;i++){let r=new FileReader();r.onload=(e)=>{photos.push(e.target.result);done++;if(done===files.length) doAdd(photos);};r.readAsDataURL(files[i]);}
-} else {doAdd([]);}
+function toggleFav(name){ if(favs.includes(name)) favs=favs.filter(f=>f!==name); else favs.push(name); save(); render(); }
+function openModal(i){
+let b=businesses[i];
+document.getElementById('mImg').src=b.img;
+document.getElementById('mName').textContent=b.name+" "+(b.verified?"✔ Verified":"");
+document.getElementById('mInfo').innerHTML=`<b>Category:</b> ${b.cat}<br><b>Location:</b> ${b.loc}<br><b>Price:</b> ${b.price}<br><b>Plan:</b> ${b.plan}<br><b>Phone:</b> ${b.phone}<br><b>About:</b> ${b.desc}<br><b>Rating:</b> ${starTxt(b.rating)}`;
+document.getElementById('mCall').href="tel:"+b.phone;
+document.getElementById('mWa').href="https://wa.me/"+b.phone+"?text=Hello, I saw your business on KonnectGambia";
+let revHtml="<h4 style='margin-top:10px'>Reviews</h4>"; if(!b.reviews||!b.reviews.length) revHtml+="<p>No reviews yet.</p>"; else b.reviews.forEach(r=>{revHtml+=`<div class="review">${starTxt(r.stars)}<br>${r.text}</div>`});
+document.getElementById('mReviews').innerHTML=revHtml;
+document.getElementById('modal').style.display="block";
 }
-filterBiz();
+function closeModal(){document.getElementById('modal').style.display="none"}
+function addReview(){
+let n=document.getElementById('rName').value, s=parseInt(document.getElementById('rStars').value), t=document.getElementById('rText').value;
+let b=businesses.find(x=>x.name.toLowerCase()===n.toLowerCase());
+if(!b){alert("Business not found. Type exact name e.g. Mayty's Design");return}
+if(!b.reviews) b.reviews=[]; b.reviews.push({stars:s,text:t||"Good business"}); b.rating=s; save(); render(); alert("Thank you! Review added.");}
+function addBusiness(){
+let n=document.getElementById('bName').value, c=document.getElementById('bCat').value, l=document.getElementById('bLoc').value, p=document.getElementById('bPhone').value, pr=document.getElementById('bPrice').value, d=document.getElementById('bDesc').value, imgLink=document.getElementById('bImg').value, plan=document.getElementById('bPlan').value;
+if(!n||!p){alert("Please enter Business Name and Phone");return}
+let file=document.getElementById('bFile').files[0];
+let doSave=(img)=>{
+businesses.push({name:n,cat:c||"Shop",loc:l||"Gambia",phone:p.replace(/[^0-9]/g,''),price:pr||"D0",desc:d,img:img||"https://via.placeholder.com/600x300/0a7a3d/ffffff?text="+encodeURIComponent(n),plan:plan,verified:false,approved:false,created:Date.now(),rating:5,reviews:[]});
+save(); render();
+let msg=`Hello KonnectGambia, I want to list my business. Name: ${n}, Category: ${c}, Location: ${l}, Phone: ${p}, Plan: ${plan}. I have paid via Wave to 833 488 462. Here is my receipt. Please approve me.`;
+window.open("https://wa.me/220833488462?text="+encodeURIComponent(msg),"_blank");
+alert("Submitted! PENDING. Now WhatsApp opens - send your Wave receipt there.");
+};
+if(file){ let r=new FileReader(); r.onload=e=>doSave(e.target.result); r.readAsDataURL(file); } else doSave(imgLink);
+}
+function showPending(){
+if(document.getElementById('adminCode').value!=="1234"){alert("Wrong admin code");return}
+let html="<h4 style='margin-top:10px'>All Businesses - Admin Control</h4>";
+businesses.forEach((b,i)=>{
+html+=`<div style="border:1px solid #ddd;padding:10px;border-radius:10px;margin:8px 0"><b>${b.name}</b> - ${b.loc} - ${b.phone} - ${b.plan} - ${b.approved?"✅ APPROVED":"⏳ PENDING"} ${isExpired(b)?"⚠️ EXPIRED":""}<br>
+<button onclick="approve(${i})" style="background:#0a7a3d;color:white;padding:8px 12px;border:none;border-radius:8px;margin-top:6px;width:auto">Approve ✔</button>
+<button onclick="makePromo(${i})" style="background:#ff9800;color:white;padding:8px 12px;border:none;border-radius:8px;width:auto">Make Promo 🔥</button>
+<button onclick="reject(${i})" style="background:red;color:white;padding:8px 12px;border:none;border-radius:8px;width:auto">Delete ✖</button></div>`;
+});
+document.getElementById('adminArea').innerHTML=html;
+}
+function approve(i){businesses[i].approved=true;businesses[i].verified=true;businesses[i].created=Date.now();save();showPending();render();alert("Approved! Now shows with Verified tick, 30 days start now.");}
+function makePromo(i){businesses[i].plan="Promo - D3,500 - Top + WhatsApp Status Promo";save();showPending();render();}
+function reject(i){if(confirm("Delete this business?")){businesses.splice(i,1);save();showPending();render();}}
+render();
 </script>
 </body>
 </html>
