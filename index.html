@@ -1,307 +1,190 @@
 <!DOCTYPE html>
-<html lang="en"><head><!DOCTYPE html>
 <html lang="en"><head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>KonnectGambia</title>
+<title>KonnectGambia - Real Businesses</title>
 <style>
 *{box-sizing:border-box;font-family:Arial}body{margin:0;background:#f4f7f4;color:#123}
-header{background:linear-gradient(135deg,#006b2f,#00994d);color:#fff;padding:22px;text-align:center}
-header h1{margin:0;font-size:34px}header span{color:#ffc400}
-.wrap{max-width:1000px;margin:auto;padding:14px}
+nav{position:sticky;top:0;background:#064d24;color:#fff;padding:12px;display:flex;justify-content:space-between;z-index:5}
+nav button{background:#ffc400;border:0;padding:9px 13px;border-radius:20px;font-weight:bold}
+header{background:linear-gradient(135deg,#006b2f,#00a651);color:#fff;padding:28px 16px;text-align:center}
+header h1{margin:0;font-size:36px}header span{color:#ffc400}
+.wrap{max-width:1050px;margin:auto;padding:14px}
 input,select,textarea{width:100%;padding:13px;margin:6px 0;border:1px solid #ccc;border-radius:10px;font-size:16px}
-.btn{display:block;width:100%;padding:13px;border:0;border-radius:10px;font-weight:bold;cursor:pointer;text-align:center}
-.green{background:#00994d;color:#fff}.gold{background:#ffc400}.dark{background:#123;color:#fff}.red{background:#d00;color:#fff}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
-.card{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 2px 10px #0002}
-.pic{height:190px;width:100%;object-fit:cover;display:flex;align-items:center;justify-content:center;font-size:64px;background:linear-gradient(135deg,#dff5e5,#fff3bf)}
-.body{padding:12px}.badge{background:#ffc400;padding:3px 8px;border-radius:20px;font-size:12px;font-weight:bold}
+.btn{display:block;width:100%;padding:14px;border:0;border-radius:10px;font-weight:bold;cursor:pointer;text-align:center;text-decoration:none}
+.green{background:#00994d;color:#fff}.gold{background:#ffc400;color:#123}.dark{background:#123;color:#fff}.red{background:#c00;color:#fff}.blue{background:#0077cc;color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(265px,1fr));gap:15px}
+.card{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 3px 12px #0002}
+.pic{height:195px;width:100%;object-fit:cover;display:flex;align-items:center;justify-content:center;font-size:66px;background:linear-gradient(135deg,#dff5e5,#fff3bf)}
+.body{padding:13px}.badge{background:#ffc400;padding:4px 9px;border-radius:20px;font-size:12px;font-weight:bold}
 .verified{color:#00994d;font-weight:bold}.actions{display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px}
-.actions a,.actions button{padding:11px 4px;border:0;border-radius:9px;text-align:center;text-decoration:none;font-weight:bold}
+.actions a,.actions button{padding:12px 3px;border:0;border-radius:9px;text-align:center;text-decoration:none;font-weight:bold}
 .call{background:#123;color:#fff}.wa{background:#25d366;color:#fff}.share{background:#eee}
-section{background:#fff;margin:18px 0;padding:18px;border-radius:16px}
-.price{display:grid;grid-template-columns:1fr 1fr;gap:12px}.plan{border:2px solid #00994d;border-radius:14px;padding:15px;text-align:center}
-.plan.promo{border-color:#ffc400;background:#fffbe6}.plan b{font-size:30px}
-.testi,.pending{background:#f0fff4;border-left:5px solid #00994d;padding:12px;margin:10px 0}
-.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;text-align:center}
-.step{background:#f4f7f4;padding:15px;border-radius:12px}
+section{background:#fff;margin:18px 0;padding:19px;border-radius:16px;box-shadow:0 2px 8px #0001}
+.price,.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}
+.plan,.step{border:2px solid #00994d;border-radius:14px;padding:16px;text-align:center}
+.plan.promo{border-color:#ffc400;background:#fffbe6}.plan b{font-size:31px}
+.testi,.pending{background:#f0fff4;border-left:5px solid #00994d;padding:13px;margin:10px 0;border-radius:8px}
+.wave{background:#e6f4ff;border:2px dashed #0077cc;padding:16px;border-radius:14px;text-align:center}
+.wave b{font-size:28px;color:#0077cc}
 .modal{display:none;position:fixed;inset:0;background:#000a;z-index:9;padding:16px;overflow:auto}
-.modalbox{background:#fff;max-width:540px;margin:30px auto;padding:18px;border-radius:18px}
-footer{background:#064d24;color:#fff;text-align:center;padding:22px}
-#preview{width:100%;max-height:260px;object-fit:cover;border-radius:12px;display:none}
-@media(max-width:600px){.price{grid-template-columns:1fr}}
+.modalbox{background:#fff;max-width:550px;margin:28px auto;padding:18px;border-radius:18px}
+footer{background:#064d24;color:#fff;text-align:center;padding:24px}
+#preview,#receiptPreview{width:100%;max-height:250px;object-fit:cover;border-radius:12px;display:none}
+.chips button{margin:3px;padding:9px 13px;border:0;border-radius:20px;background:#dff5e5;font-weight:bold}
 </style></head><body>
 
-<header><h1>Konnect<span>Gambia</span> 🇬🇲</h1>
-<p><b>REAL PEOPLE. REAL BUSINESSES. REAL RESULTS.</b></p><p>Discover. Call. WhatsApp. Buy Local!</p></header>
+<nav><b>🇬🇲 KonnectGambia</b><span>
+<button onclick="document.getElementById('join').scrollIntoView()">Get Listed</button>
+<button onclick="adminLogin()">🔐 Admin Approval</button></span></nav>
+
+<header><h1>Konnect<span>Gambia</span></h1>
+<p><b>REAL PEOPLE. REAL BUSINESSES. REAL RESULTS.</b></p>
+<p>Discover. Call. WhatsApp. Share. Buy Local!</p>
+<p>✓ Verified Businesses • 📍 All The Gambia • 📱 Wave Payment</p></header>
 
 <div class="wrap">
-<input id="search" placeholder="🔍 Search business, category or location..." oninput="render()">
-<select id="cat" onchange="render()"><option value="">All Categories</option>
-<option>Design</option><option>Barbing</option><option>Beauty & Salon</option><option>Retail</option><option>Tailoring</option><option>Food</option><option>Services</option></select>
-<select id="sort" onchange="render()"><option value="promo">Sort: Promo on Top</option><option value="name">Sort: Name A-Z</option><option value="reviews">Sort: Most Reviews</option></select>
-<p>❤️ Favourites: <b id="favCount">0</b> | Businesses: <b id="totalCount">0</b></p>
+<input id="search" placeholder="🔍 Search business, category, location..." oninput="render()">
+<div class="chips">
+<button onclick="setCat('')">All</button><button onclick="setCat('Design')">Design</button>
+<button onclick="setCat('Barbing')">Barbing</button><button onclick="setCat('Beauty & Salon')">Salon</button>
+<button onclick="setCat('Retail')">Retail</button><button onclick="setCat('Tailoring')">Tailoring</button>
+<button onclick="setCat('Food')">Food</button><button onclick="setCat('Services')">Services</button></div>
+<select id="cat" onchange="render()"><option value="">All Categories</option><option>Design</option><option>Barbing</option><option>Beauty & Salon</option><option>Retail</option><option>Tailoring</option><option>Food</option><option>Services</option></select>
+<select id="sort" onchange="render()"><option value="promo">Promo on Top</option><option value="name">Name A-Z</option><option value="reviews">Most Reviews</option></select>
+<p>🏪 Businesses: <b id="totalCount">0</b> | ❤️ Favourites: <b id="favCount">0</b></p>
 <div id="list" class="grid"></div>
 
-<section><h2>How It Works</h2><div class="steps">
-<div class="step">📝<h3>1. Fill Form</h3><p>+ Post Picture</p></div>
-<div class="step">📱<h3>2. Pay Wave</h3><p>833 488 462</p></div>
-<div class="step">💬<h3>3. Send Receipt</h3><p>WhatsApp 833 488 462</p></div>
-<div class="step">🛡️<h3>4. Admin Approves</h3><p>No Pay = No Approval</p></div>
-</div></section>
+<section><h2>How It Works - 4 Easy Steps</h2><div class="steps">
+<div class="step">📝<h3>1. Fill Form</h3><p>+ Upload Picture</p></div>
+<div class="step">🌊<h3>2. Pay Wave</h3><p>833 488 462</p></div>
+<div class="step">💬<h3>3. Submit Receipt</h3><p>WhatsApp Admin</p></div>
+<div class="step">🛡️<h3>4. Admin Approves</h3><p>No Pay = No Approval</p></div></div></section>
 
-<section><h2>Get Listed Today</h2><div class="price">
-<div class="plan"><h3>STANDARD</h3><b>D2,500</b><p>✅ Photo card<br>✅ Call & WhatsApp<br>✅ Share own link</p></div>
-<div class="plan promo"><h3>👑 PROMO</h3><b>D3,500</b><p>✅ Promo on Top<br>✅ WhatsApp Status Promo<br>✅ More customers</p></div></div>
+<section id="join"><h2>Get Listed Today</h2><div class="price">
+<div class="plan"><h3>STANDARD</h3><b>D2,500</b><p>✅ Photo business card<br>✅ Call & WhatsApp list<br>✅ Share your own link<br>✅ Verified badge</p></div>
+<div class="plan promo"><h3>👑 PROMO</h3><b>D3,500</b><p>✅ Everything Standard<br>✅ Promo on Top<br>✅ WhatsApp Status Promo<br>✅ More customers</p></div></div>
 
 <form onsubmit="submitForm(event)">
-<input id="fname" placeholder="Your Name" required>
+<h3>📝 Business Form</h3>
+<input id="fname" placeholder="Owner Full Name" required>
 <input id="fbiz" placeholder="Business Name" required>
 <select id="fcat"><option>Design</option><option>Barbing</option><option>Beauty & Salon</option><option>Retail</option><option>Tailoring</option><option>Food</option><option>Services</option></select>
-<input id="floc" placeholder="Location" required>
-<input id="fphone" placeholder="Phone / WhatsApp e.g. 2207xxxxxx" required>
-<select id="fpack"><option>Standard - D2,500</option><option>Promo - D3,500</option></select>
-<textarea id="fdesc" placeholder="What does your business do?"></textarea>
-<label><b>📸 Post Your Business Picture</b></label>
-<input type="file" accept="image/*" onchange="readPhoto(event)">
-<img id="preview">
-<label><input type="checkbox" id="fpaid" style="width:auto"> I have paid Wave to 833 488 462</label>
-<button class="btn green">Submit for Admin Approval</button>
+<input id="floc" placeholder="Location e.g. Brikama, Serekunda, Banjul" required>
+<input id="fphone" placeholder="Call / WhatsApp Number e.g. 2207xxxxxx" required>
+<select id="fpack" onchange="updateWave()"><option value="Standard - D2,500">Standard - D2,500</option><option value="Promo - D3,500">Promo - D3,500</option></select>
+<textarea id="fdesc" placeholder="What does your business sell / do?" required></textarea>
+
+<label><b>📸 Add Business Picture</b></label>
+<input type="file" accept="image/*" onchange="readImg(event,'preview',v=>photoData=v)"><img id="preview">
+
+<div class="wave"><h3>🌊 WAVE PAYMENT</h3>
+<p>Send <b id="waveAmount">D2,500</b> to Wave Number:</p><b>833 488 462</b>
+<p>Name: KonnectGambia Admin</p>
+<button type="button" class="btn blue" onclick="copyWave()">📋 Copy Wave Number</button></div>
+
+<label><b>🧾 Add Wave Receipt Picture</b></label>
+<input type="file" accept="image/*" onchange="readImg(event,'receiptPreview',v=>receiptData=v)"><img id="receiptPreview">
+<input id="ftrans" placeholder="Wave Transaction ID / Reference" required>
+<label><input type="checkbox" id="fpaid" style="width:auto" required> I have paid Wave to 833 488 462</label>
+
+<button class="btn green">✅ Submit Form + Wave to Admin</button>
 </form>
-<p>After submit, send Wave receipt on WhatsApp: <a href="https://wa.me/220833488462">833 488 462</a></p>
+<p>Submit opens Admin WhatsApp with your form. Send your business picture + Wave receipt picture in that chat.</p>
 </section>
 
-<section id="adminBox" style="display:none"><h2>🔐 Admin Approval</h2><div id="pendingList"></div></section>
+<section id="adminBox" style="display:none"><h2>🔐 Admin Approval System</h2>
+<p>Check Wave receipt first. No payment = do not approve.</p><div id="pendingList"></div>
+<h3>Approved Businesses</h3><div id="approvedList"></div></section>
 
-<section><h2>Trusted by Businesses Across The Gambia</h2>
+<section><h2>⭐ Trusted by Businesses Across The Gambia</h2>
 <div class="testi">⭐⭐⭐⭐⭐ "Customers call me every day!" <b>Mayty's Design ✓</b></div>
 <div class="testi">⭐⭐⭐⭐⭐ "My shop in Brikama is now full!" <b>A.B Barbing ✓</b></div>
 <div class="testi">⭐⭐⭐⭐⭐ "Verified badge makes customers trust me." <b>Fatou Salon ✓</b></div>
-<div class="testi">⭐⭐⭐⭐⭐ "Paid D2,500 and got more customers!" <b>Lamin Shop ✓</b></div>
+<div class="testi">⭐⭐⭐⭐⭐ "Paid D2,500, more customers in one week!" <b>Lamin Shop ✓</b></div>
 <div class="testi">⭐⭐⭐⭐⭐ "Paid Wave, approved same day." <b>Awa Tailor ✓</b></div></section>
 </div>
 
 <div id="modal" class="modal"><div class="modalbox" id="modalbox"></div></div>
-<footer><b>KonnectGambia</b><br>WhatsApp / Wave: 833 488 462<br><br>
-<button onclick="adminLogin()">🔐 Admin</button></footer>
+<footer><b>KonnectGambia</b> - Your Business. Our Community.<br>
+📞 Call / WhatsApp / Wave: 833 488 462<br>Banjul • Serekunda • Brikama • Bakau • All The Gambia</footer>
 
 <script>
-const ADMIN_PASSWORD="ADMIN123",MYNUMBER="220833488462";
-let defaultBiz=[
-{id:1,name:"Mayty's Design",cat:"Design",loc:"Serekunda",phone:MYNUMBER,desc:"Graphic design",price:"2,500 - Standard",promo:1,emoji:"🎨",img:"",reviews:0},
-{id:2,name:"A.B Barbing",cat:"Barbing",loc:"Brikama",phone:MYNUMBER,desc:"Clean haircuts",price:"Standard",promo:0,emoji:"✂️",img:"",reviews:5},
-{id:3,name:"Fatou Salon",cat:"Beauty & Salon",loc:"Banjul",phone:MYNUMBER,desc:"Hair and beauty",price:"Standard",promo:0,emoji:"💇‍♀️",img:"",reviews:5},
-{id:4,name:"Lamin Shop",cat:"Retail",loc:"Bakau",phone:MYNUMBER,desc:"Retail business",price:"Standard",promo:0,emoji:"🛍️",img:"",reviews:5},
-{id:5,name:"Awa Tailor",cat:"Tailoring",loc:"Serekunda",phone:MYNUMBER,desc:"Tailoring services",price:"Standard",promo:0,emoji:"🧵",img:"",reviews:5}];
-let approved=JSON.parse(localStorage.getItem("approved")||"[]");
-let pending=JSON.parse(localStorage.getItem("pending")||"[]");
-let favs=JSON.parse(localStorage.getItem("favs")||"[]");
-let photoData="";
-function allBiz(){return [...defaultBiz,...approved];}
-function save(){localStorage.setItem("approved",JSON.stringify(approved));localStorage.setItem("pending",JSON.stringify(pending));localStorage.setItem("favs",JSON.stringify(favs));}
-function photo(b){return b.img?`<img class="pic" src="${b.img}">`:`<div class="pic">${b.emoji||"🏪"}</div>`;}
-function render(){
-let q=search.value.toLowerCase(),c=cat.value,data=allBiz().filter(b=>(!c||b.cat==c)&&(b.name+b.cat+b.loc+b.desc).toLowerCase().includes(q));
-if(sort.value=="promo")data.sort((a,b)=>b.promo-a.promo);
-if(sort.value=="name")data.sort((a,b)=>a.name.localeCompare(b.name));
-if(sort.value=="reviews")data.sort((a,b)=>b.reviews-a.reviews);
-favCount.innerText=favs.length;totalCount.innerText=data.length;
-list.innerHTML=data.map(b=>`<div class="card">${photo(b)}<div class="body">
-${b.promo?'<span class="badge">⭐ PROMO - ON TOP</span>':''}
+const ADMIN_PASSWORD="ADMIN123",ADMIN="220833488462",WAVE="833488462";
+let defaults=[
+{id:1,name:"Mayty's Design",cat:"Design",loc:"Serekunda",phone:ADMIN,desc:"Graphic design",price:"Standard - D2,500",promo:1,emoji:"🎨",img:"",reviews:0},
+{id:2,name:"A.B Barbing",cat:"Barbing",loc:"Brikama",phone:ADMIN,desc:"Clean haircuts",price:"Standard",promo:0,emoji:"✂️",img:"",reviews:5},
+{id:3,name:"Fatou Salon",cat:"Beauty & Salon",loc:"Banjul",phone:ADMIN,desc:"Hair and beauty",price:"Standard",promo:0,emoji:"💇‍♀️",img:"",reviews:5},
+{id:4,name:"Lamin Shop",cat:"Retail",loc:"Bakau",phone:ADMIN,desc:"Retail business",price:"Standard",promo:0,emoji:"🛍️",img:"",reviews:5},
+{id:5,name:"Awa Tailor",cat:"Tailoring",loc:"Serekunda",phone:ADMIN,desc:"Tailoring services",price:"Standard",promo:0,emoji:"🧵",img:"",reviews:5}];
+let approved=JSON.parse(localStorage.getItem("kg_approved")||"[]");
+let pending=JSON.parse(localStorage.getItem("kg_pending")||"[]");
+let favs=JSON.parse(localStorage.getItem("kg_favs")||"[]");
+let photoData="",receiptData="";
+const all=()=>[...defaults,...approved];
+const save=()=>{localStorage.setItem("kg_approved",JSON.stringify(approved));localStorage.setItem("kg_pending",JSON.stringify(pending));localStorage.setItem("kg_favs",JSON.stringify(favs));};
+const pic=b=>b.img?`<img class="pic" src="${b.img}">`:`<div class="pic">${b.emoji||"🏪"}</div>`;
+function setCat(c){cat.value=c;render();}
+function render(){let q=search.value.toLowerCase();
+let d=all().filter(b=>(!cat.value||b.cat==cat.value)&&(b.name+b.cat+b.loc+b.desc).toLowerCase().includes(q));
+if(sort.value=="promo")d.sort((a,b)=>b.promo-a.promo);if(sort.value=="name")d.sort((a,b)=>a.name.localeCompare(b.name));if(sort.value=="reviews")d.sort((a,b)=>(b.reviews||0)-(a.reviews||0));
+totalCount.innerText=d.length;favCount.innerText=favs.length;
+list.innerHTML=d.map(b=>`<div class="card">${pic(b)}<div class="body">
+${b.promo?'<span class="badge">⭐ PROMO ON TOP</span>':''}
 <h3>${b.name} <span class="verified">✓ Verified</span></h3>
-<p>★★★★★ (${b.reviews||0} reviews)</p><p>${b.desc}<br>📍 ${b.loc} • ${b.cat}<br><b>${b.price}</b></p>
-<button onclick="fav(${b.id})">${favs.includes(b.id)?"❤️ Favourite":"🤍 Favourite"}</button>
+<p>⭐⭐⭐⭐⭐ (${b.reviews||0} reviews)</p><p>${b.desc}<br>📍 ${b.loc} • ${b.cat}<br>📞 ${b.phone}<br><b>${b.price}</b></p>
+<button onclick="fav(${b.id})">${favs.includes(b.id)?"❤️":"🤍"} Favourite</button>
 <button onclick="review(${b.id})">⭐ Review</button><br><br>
 <div class="actions"><a class="call" href="tel:+${b.phone}">📞 Call</a>
 <a class="wa" target="_blank" href="https://wa.me/${b.phone}?text=${encodeURIComponent('Hello '+b.name+', I found you on KonnectGambia')}">WhatsApp</a>
 <button class="share" onclick="shareBiz(${b.id})">↗ Share</button></div><br>
-<button class="btn gold" onclick="openBiz(${b.id})">More Info / Post Picture</button>
+<button class="btn gold" onclick="openBiz(${b.id})">More Info / Owner Post Picture</button>
 </div></div>`).join("")||"<p>No business found.</p>";}
 function fav(id){favs=favs.includes(id)?favs.filter(x=>x!=id):[...favs,id];save();render();}
-function review(id){let b=approved.find(x=>x.id==id);if(b){b.reviews=(b.reviews||0)+1;save();}alert("Thank you for your review ⭐");render();}
-function bizLink(id){return location.origin+location.pathname+"?biz="+id;}
-async function shareBiz(id){let b=allBiz().find(x=>x.id==id),url=bizLink(id),text="Check "+b.name+" ✓ Verified on KonnectGambia - "+b.cat+" in "+b.loc;
-if(navigator.share){try{await navigator.share({title:b.name,text:text,url:url});return;}catch(e){}}
-window.open("https://wa.me/?text="+encodeURIComponent(text+" "+url),"_blank");}
-function openBiz(id){let b=allBiz().find(x=>x.id==id);history.replaceState(null,"","?biz="+id);
-modalbox.innerHTML=`${photo(b)}<h2>${b.name} <span class="verified">✓ Verified</span></h2>
-<p>${b.desc}</p><p>📍 ${b.loc}<br>🏷️ ${b.cat}<br><b>${b.price}</b></p>
+function review(id){let b=approved.find(x=>x.id==id);if(b)b.reviews=(b.reviews||0)+1;save();render();alert("Review saved ⭐");}
+async function shareBiz(id){let b=all().find(x=>x.id==id),url=location.origin+location.pathname+"?biz="+id;
+let text=`Check ${b.name} ✓ Verified on KonnectGambia\n${b.cat} in ${b.loc}\nCall/WhatsApp: ${b.phone}`;
+if(navigator.share){try{await navigator.share({title:b.name,text,url});return;}catch(e){}}
+window.open("https://wa.me/?text="+encodeURIComponent(text+"\n"+url),"_blank");}
+function openBiz(id){let b=all().find(x=>x.id==id);history.replaceState(null,"","?biz="+id);
+modalbox.innerHTML=`${pic(b)}<h2>${b.name} <span class="verified">✓ Verified</span></h2>
+<p>${b.desc}</p><p>📍 ${b.loc}<br>🏷️ ${b.cat}<br>📞 ${b.phone}<br><b>${b.price}</b></p>
 <div class="actions"><a class="call" href="tel:+${b.phone}">📞 Call</a>
 <a class="wa" target="_blank" href="https://wa.me/${b.phone}">WhatsApp</a>
 <button class="share" onclick="shareBiz(${b.id})">↗ Share</button></div>
-<h3>📸 Owner: Post New Picture Anytime</h3>
+<h3>📸 Owner Post / Change Picture Anytime</h3>
 <input type="file" accept="image/*" onchange="changePhoto(event,${b.id})">
-<br><button class="btn dark" onclick="closeBiz()">Close</button>`;modal.style.display="block";}
+<button class="btn dark" onclick="closeBiz()">Close</button>`;modal.style.display="block";}
 function closeBiz(){modal.style.display="none";history.replaceState(null,"",location.pathname);}
-function changePhoto(e,id){let f=e.target.files[0];if(!f)return;let r=new FileReader();
-r.onload=()=>{let b=approved.find(x=>x.id==id);if(!b){b={...defaultBiz.find(x=>x.id==id)};approved.push(b);}b.img=r.result;save();render();openBiz(id);alert("Picture posted ✅");};r.readAsDataURL(f);}
-function readPhoto(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();
-r.onload=()=>{photoData=r.result;preview.src=photoData;preview.style.display="block";};r.readAsDataURL(f);}
+function changePhoto(e,id){readFile(e,v=>{let b=approved.find(x=>x.id==id);
+if(!b){b={...defaults.find(x=>x.id==id)};approved.push(b);}b.img=v;save();render();openBiz(id);alert("Picture posted ✅");});}
+function readFile(e,cb){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>cb(r.result);r.readAsDataURL(f);}
+function readImg(e,id,cb){readFile(e,v=>{cb(v);let i=document.getElementById(id);i.src=v;i.style.display="block";});}
+function updateWave(){waveAmount.innerText=fpack.value.includes("3,500")?"D3,500":"D2,500";}
+function copyWave(){navigator.clipboard.writeText(WAVE);alert("Wave number copied: 833 488 462");}
 function submitForm(e){e.preventDefault();
-pending.push({id:Date.now(),owner:fname.value,name:fbiz.value,cat:fcat.value,loc:floc.value,phone:fphone.value.replace(/\D/g,""),price:fpack.value,desc:fdesc.value,img:photoData,emoji:"🏪",promo:fpack.value.includes("Promo")?1:0,paid:fpaid.checked,reviews:0});
-save();alert("Submitted ✅ Waiting Admin Approval. Send Wave receipt to 833 488 462. No pay = no approval.");e.target.reset();preview.style.display="none";photoData="";}
-function adminLogin(){let p=prompt("Enter Admin Password");if(p!==ADMIN_PASSWORD)return alert("Wrong password");
-adminBox.style.display="block";showPending();adminBox.scrollIntoView();}
-function showPending(){pendingList.innerHTML=pending.length?pending.map((b,i)=>`<div class="pending">
-${b.img?`<img class="pic" src="${b.img}">`:""}
-<h3>${b.name}</h3><p>Owner: ${b.owner}<br>${b.cat} • ${b.loc}<br>Phone: ${b.phone}<br>${b.price}<br>
-Paid Wave: <b>${b.paid?"YES ✅":"NO ❌"}</b></p>
-<label><input type="checkbox" id="paid${i}" style="width:auto" ${b.paid?"checked":""}> Admin confirm payment received</label><br><br>
-<button class="btn green" onclick="approve(${i})">✅ Approve</button><br>
-<button class="btn red" onclick="reject(${i})">❌ Reject</button></div>`).join(""):"<p>No pending businesses.</p>";}
-function approve(i){if(!document.getElementById("paid"+i).checked)return alert("Cannot approve. He did not pay ❌");
-approved.push(pending[i]);pending.splice(i,1);save();render();showPending();alert("Approved ✅ Business is now live.");}
-function reject(i){pending.splice(i,1);save();showPending();}
-render();let s=new URLSearchParams(location.search).get("biz");if(s)openBiz(Number(s));
-</script></body></html>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>KonnectGambia</title>
-<style>
-*{box-sizing:border-box;font-family:Arial}body{margin:0;background:#f4f7f4;color:#123}
-header{background:linear-gradient(135deg,#006b2f,#00994d);color:#fff;padding:22px;text-align:center}
-header h1{margin:0;font-size:34px}header span{color:#ffc400}
-.wrap{max-width:1000px;margin:auto;padding:14px}
-input,select,textarea{width:100%;padding:13px;margin:6px 0;border:1px solid #ccc;border-radius:10px;font-size:16px}
-.btn{display:block;width:100%;padding:13px;border:0;border-radius:10px;font-weight:bold;cursor:pointer;text-align:center}
-.green{background:#00994d;color:#fff}.gold{background:#ffc400}.dark{background:#123;color:#fff}.red{background:#d00;color:#fff}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
-.card{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 2px 10px #0002}
-.pic{height:190px;width:100%;object-fit:cover;display:flex;align-items:center;justify-content:center;font-size:64px;background:linear-gradient(135deg,#dff5e5,#fff3bf)}
-.body{padding:12px}.badge{background:#ffc400;padding:3px 8px;border-radius:20px;font-size:12px;font-weight:bold}
-.verified{color:#00994d;font-weight:bold}.actions{display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px}
-.actions a,.actions button{padding:11px 4px;border:0;border-radius:9px;text-align:center;text-decoration:none;font-weight:bold}
-.call{background:#123;color:#fff}.wa{background:#25d366;color:#fff}.share{background:#eee}
-section{background:#fff;margin:18px 0;padding:18px;border-radius:16px}
-.price{display:grid;grid-template-columns:1fr 1fr;gap:12px}.plan{border:2px solid #00994d;border-radius:14px;padding:15px;text-align:center}
-.plan.promo{border-color:#ffc400;background:#fffbe6}.plan b{font-size:30px}
-.testi,.pending{background:#f0fff4;border-left:5px solid #00994d;padding:12px;margin:10px 0}
-.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;text-align:center}
-.step{background:#f4f7f4;padding:15px;border-radius:12px}
-.modal{display:none;position:fixed;inset:0;background:#000a;z-index:9;padding:16px;overflow:auto}
-.modalbox{background:#fff;max-width:540px;margin:30px auto;padding:18px;border-radius:18px}
-footer{background:#064d24;color:#fff;text-align:center;padding:22px}
-#preview{width:100%;max-height:260px;object-fit:cover;border-radius:12px;display:none}
-@media(max-width:600px){.price{grid-template-columns:1fr}}
-</style></head><body>
-
-<header><h1>Konnect<span>Gambia</span> 🇬🇲</h1>
-<p><b>REAL PEOPLE. REAL BUSINESSES. REAL RESULTS.</b></p><p>Discover. Call. WhatsApp. Buy Local!</p></header>
-
-<div class="wrap">
-<input id="search" placeholder="🔍 Search business, category or location..." oninput="render()">
-<select id="cat" onchange="render()"><option value="">All Categories</option>
-<option>Design</option><option>Barbing</option><option>Beauty & Salon</option><option>Retail</option><option>Tailoring</option><option>Food</option><option>Services</option></select>
-<select id="sort" onchange="render()"><option value="promo">Sort: Promo on Top</option><option value="name">Sort: Name A-Z</option><option value="reviews">Sort: Most Reviews</option></select>
-<p>❤️ Favourites: <b id="favCount">0</b> | Businesses: <b id="totalCount">0</b></p>
-<div id="list" class="grid"></div>
-
-<section><h2>How It Works</h2><div class="steps">
-<div class="step">📝<h3>1. Fill Form</h3><p>+ Post Picture</p></div>
-<div class="step">📱<h3>2. Pay Wave</h3><p>833 488 462</p></div>
-<div class="step">💬<h3>3. Send Receipt</h3><p>WhatsApp 833 488 462</p></div>
-<div class="step">🛡️<h3>4. Admin Approves</h3><p>No Pay = No Approval</p></div>
-</div></section>
-
-<section><h2>Get Listed Today</h2><div class="price">
-<div class="plan"><h3>STANDARD</h3><b>D2,500</b><p>✅ Photo card<br>✅ Call & WhatsApp<br>✅ Share own link</p></div>
-<div class="plan promo"><h3>👑 PROMO</h3><b>D3,500</b><p>✅ Promo on Top<br>✅ WhatsApp Status Promo<br>✅ More customers</p></div></div>
-
-<form onsubmit="submitForm(event)">
-<input id="fname" placeholder="Your Name" required>
-<input id="fbiz" placeholder="Business Name" required>
-<select id="fcat"><option>Design</option><option>Barbing</option><option>Beauty & Salon</option><option>Retail</option><option>Tailoring</option><option>Food</option><option>Services</option></select>
-<input id="floc" placeholder="Location" required>
-<input id="fphone" placeholder="Phone / WhatsApp e.g. 2207xxxxxx" required>
-<select id="fpack"><option>Standard - D2,500</option><option>Promo - D3,500</option></select>
-<textarea id="fdesc" placeholder="What does your business do?"></textarea>
-<label><b>📸 Post Your Business Picture</b></label>
-<input type="file" accept="image/*" onchange="readPhoto(event)">
-<img id="preview">
-<label><input type="checkbox" id="fpaid" style="width:auto"> I have paid Wave to 833 488 462</label>
-<button class="btn green">Submit for Admin Approval</button>
-</form>
-<p>After submit, send Wave receipt on WhatsApp: <a href="https://wa.me/220833488462">833 488 462</a></p>
-</section>
-
-<section id="adminBox" style="display:none"><h2>🔐 Admin Approval</h2><div id="pendingList"></div></section>
-
-<section><h2>Trusted by Businesses Across The Gambia</h2>
-<div class="testi">⭐⭐⭐⭐⭐ "Customers call me every day!" <b>Mayty's Design ✓</b></div>
-<div class="testi">⭐⭐⭐⭐⭐ "My shop in Brikama is now full!" <b>A.B Barbing ✓</b></div>
-<div class="testi">⭐⭐⭐⭐⭐ "Verified badge makes customers trust me." <b>Fatou Salon ✓</b></div>
-<div class="testi">⭐⭐⭐⭐⭐ "Paid D2,500 and got more customers!" <b>Lamin Shop ✓</b></div>
-<div class="testi">⭐⭐⭐⭐⭐ "Paid Wave, approved same day." <b>Awa Tailor ✓</b></div></section>
-</div>
-
-<div id="modal" class="modal"><div class="modalbox" id="modalbox"></div></div>
-<footer><b>KonnectGambia</b><br>WhatsApp / Wave: 833 488 462<br><br>
-<button onclick="adminLogin()">🔐 Admin</button></footer>
-
-<script>
-const ADMIN_PASSWORD="ADMIN123",MYNUMBER="220833488462";
-let defaultBiz=[
-{id:1,name:"Mayty's Design",cat:"Design",loc:"Serekunda",phone:MYNUMBER,desc:"Graphic design",price:"2,500 - Standard",promo:1,emoji:"🎨",img:"",reviews:0},
-{id:2,name:"A.B Barbing",cat:"Barbing",loc:"Brikama",phone:MYNUMBER,desc:"Clean haircuts",price:"Standard",promo:0,emoji:"✂️",img:"",reviews:5},
-{id:3,name:"Fatou Salon",cat:"Beauty & Salon",loc:"Banjul",phone:MYNUMBER,desc:"Hair and beauty",price:"Standard",promo:0,emoji:"💇‍♀️",img:"",reviews:5},
-{id:4,name:"Lamin Shop",cat:"Retail",loc:"Bakau",phone:MYNUMBER,desc:"Retail business",price:"Standard",promo:0,emoji:"🛍️",img:"",reviews:5},
-{id:5,name:"Awa Tailor",cat:"Tailoring",loc:"Serekunda",phone:MYNUMBER,desc:"Tailoring services",price:"Standard",promo:0,emoji:"🧵",img:"",reviews:5}];
-let approved=JSON.parse(localStorage.getItem("approved")||"[]");
-let pending=JSON.parse(localStorage.getItem("pending")||"[]");
-let favs=JSON.parse(localStorage.getItem("favs")||"[]");
-let photoData="";
-function allBiz(){return [...defaultBiz,...approved];}
-function save(){localStorage.setItem("approved",JSON.stringify(approved));localStorage.setItem("pending",JSON.stringify(pending));localStorage.setItem("favs",JSON.stringify(favs));}
-function photo(b){return b.img?`<img class="pic" src="${b.img}">`:`<div class="pic">${b.emoji||"🏪"}</div>`;}
-function render(){
-let q=search.value.toLowerCase(),c=cat.value,data=allBiz().filter(b=>(!c||b.cat==c)&&(b.name+b.cat+b.loc+b.desc).toLowerCase().includes(q));
-if(sort.value=="promo")data.sort((a,b)=>b.promo-a.promo);
-if(sort.value=="name")data.sort((a,b)=>a.name.localeCompare(b.name));
-if(sort.value=="reviews")data.sort((a,b)=>b.reviews-a.reviews);
-favCount.innerText=favs.length;totalCount.innerText=data.length;
-list.innerHTML=data.map(b=>`<div class="card">${photo(b)}<div class="body">
-${b.promo?'<span class="badge">⭐ PROMO - ON TOP</span>':''}
-<h3>${b.name} <span class="verified">✓ Verified</span></h3>
-<p>★★★★★ (${b.reviews||0} reviews)</p><p>${b.desc}<br>📍 ${b.loc} • ${b.cat}<br><b>${b.price}</b></p>
-<button onclick="fav(${b.id})">${favs.includes(b.id)?"❤️ Favourite":"🤍 Favourite"}</button>
-<button onclick="review(${b.id})">⭐ Review</button><br><br>
-<div class="actions"><a class="call" href="tel:+${b.phone}">📞 Call</a>
-<a class="wa" target="_blank" href="https://wa.me/${b.phone}?text=${encodeURIComponent('Hello '+b.name+', I found you on KonnectGambia')}">WhatsApp</a>
-<button class="share" onclick="shareBiz(${b.id})">↗ Share</button></div><br>
-<button class="btn gold" onclick="openBiz(${b.id})">More Info / Post Picture</button>
-</div></div>`).join("")||"<p>No business found.</p>";}
-function fav(id){favs=favs.includes(id)?favs.filter(x=>x!=id):[...favs,id];save();render();}
-function review(id){let b=approved.find(x=>x.id==id);if(b){b.reviews=(b.reviews||0)+1;save();}alert("Thank you for your review ⭐");render();}
-function bizLink(id){return location.origin+location.pathname+"?biz="+id;}
-async function shareBiz(id){let b=allBiz().find(x=>x.id==id),url=bizLink(id),text="Check "+b.name+" ✓ Verified on KonnectGambia - "+b.cat+" in "+b.loc;
-if(navigator.share){try{await navigator.share({title:b.name,text:text,url:url});return;}catch(e){}}
-window.open("https://wa.me/?text="+encodeURIComponent(text+" "+url),"_blank");}
-function openBiz(id){let b=allBiz().find(x=>x.id==id);history.replaceState(null,"","?biz="+id);
-modalbox.innerHTML=`${photo(b)}<h2>${b.name} <span class="verified">✓ Verified</span></h2>
-<p>${b.desc}</p><p>📍 ${b.loc}<br>🏷️ ${b.cat}<br><b>${b.price}</b></p>
-<div class="actions"><a class="call" href="tel:+${b.phone}">📞 Call</a>
-<a class="wa" target="_blank" href="https://wa.me/${b.phone}">WhatsApp</a>
-<button class="share" onclick="shareBiz(${b.id})">↗ Share</button></div>
-<h3>📸 Owner: Post New Picture Anytime</h3>
-<input type="file" accept="image/*" onchange="changePhoto(event,${b.id})">
-<br><button class="btn dark" onclick="closeBiz()">Close</button>`;modal.style.display="block";}
-function closeBiz(){modal.style.display="none";history.replaceState(null,"",location.pathname);}
-function changePhoto(e,id){let f=e.target.files[0];if(!f)return;let r=new FileReader();
-r.onload=()=>{let b=approved.find(x=>x.id==id);if(!b){b={...defaultBiz.find(x=>x.id==id)};approved.push(b);}b.img=r.result;save();render();openBiz(id);alert("Picture posted ✅");};r.readAsDataURL(f);}
-function readPhoto(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();
-r.onload=()=>{photoData=r.result;preview.src=photoData;preview.style.display="block";};r.readAsDataURL(f);}
-function submitForm(e){e.preventDefault();
-pending.push({id:Date.now(),owner:fname.value,name:fbiz.value,cat:fcat.value,loc:floc.value,phone:fphone.value.replace(/\D/g,""),price:fpack.value,desc:fdesc.value,img:photoData,emoji:"🏪",promo:fpack.value.includes("Promo")?1:0,paid:fpaid.checked,reviews:0});
-save();alert("Submitted ✅ Waiting Admin Approval. Send Wave receipt to 833 488 462. No pay = no approval.");e.target.reset();preview.style.display="none";photoData="";}
-function adminLogin(){let p=prompt("Enter Admin Password");if(p!==ADMIN_PASSWORD)return alert("Wrong password");
-adminBox.style.display="block";showPending();adminBox.scrollIntoView();}
-function showPending(){pendingList.innerHTML=pending.length?pending.map((b,i)=>`<div class="pending">
-${b.img?`<img class="pic" src="${b.img}">`:""}
-<h3>${b.name}</h3><p>Owner: ${b.owner}<br>${b.cat} • ${b.loc}<br>Phone: ${b.phone}<br>${b.price}<br>
-Paid Wave: <b>${b.paid?"YES ✅":"NO ❌"}</b></p>
-<label><input type="checkbox" id="paid${i}" style="width:auto" ${b.paid?"checked":""}> Admin confirm payment received</label><br><br>
-<button class="btn green" onclick="approve(${i})">✅ Approve</button><br>
-<button class="btn red" onclick="reject(${i})">❌ Reject</button></div>`).join(""):"<p>No pending businesses.</p>";}
-function approve(i){if(!document.getElementById("paid"+i).checked)return alert("Cannot approve. He did not pay ❌");
-approved.push(pending[i]);pending.splice(i,1);save();render();showPending();alert("Approved ✅ Business is now live.");}
-function reject(i){pending.splice(i,1);save();showPending();}
+let b={id:Date.now(),owner:fname.value,name:fbiz.value,cat:fcat.value,loc:floc.value,
+phone:fphone.value.replace(/\D/g,""),price:fpack.value,desc:fdesc.value,img:photoData,receipt:receiptData,
+trans:ftrans.value,paid:fpaid.checked,promo:fpack.value.includes("Promo")?1:0,emoji:"🏪",reviews:0};
+pending.push(b);save();
+let msg=`🔐 NEW KONNECTGAMBIA FORM - ADMIN APPROVAL\nOwner: ${b.owner}\nBusiness: ${b.name}\nCategory: ${b.cat}\nLocation: ${b.loc}\nCall/WhatsApp: ${b.phone}\nPackage: ${b.price}\nDescription: ${b.desc}\n🌊 Wave Paid To: 833 488 462\nWave Transaction ID: ${b.trans}\nI will send business picture + Wave receipt picture here. Please approve me.`;
+alert("Form submitted ✅ Now send picture + Wave receipt to Admin WhatsApp.");
+window.open("https://wa.me/"+ADMIN+"?text="+encodeURIComponent(msg),"_blank");
+e.target.reset();preview.style.display=receiptPreview.style.display="none";photoData=receiptData="";}
+function adminLogin(){if(prompt("Admin Password")!==ADMIN_PASSWORD)return alert("Wrong password");
+adminBox.style.display="block";showAdmin();adminBox.scrollIntoView();}
+function showAdmin(){
+pendingList.innerHTML=pending.length?pending.map((b,i)=>`<div class="pending">
+${b.img?`<img class="pic" src="${b.img}">`:""}${b.receipt?`<img class="pic" src="${b.receipt}">`:""}
+<h3>${b.name}</h3><p>Owner: ${b.owner}<br>${b.cat} • ${b.loc}<br>📞 ${b.phone}<br>${b.price}<br>
+Wave Transaction: ${b.trans}<br>Paid: <b>${b.paid?"YES":"NO"}</b></p>
+<label><input type="checkbox" id="paid${i}" style="width:auto"> Admin: I received Wave payment ✅</label><br><br>
+<button class="btn green" onclick="approve(${i})">✅ Approve Business</button><br>
+<button class="btn red" onclick="reject(${i})">❌ Reject</button></div>`).join(""):"<p>No pending form.</p>";
+approvedList.innerHTML=approved.map((b,i)=>`<div class="pending"><b>${b.name}</b> - ${b.loc}
+<button onclick="removeBiz(${i})">Remove</button></div>`).join("")||"<p>None yet.</p>";}
+function approve(i){if(!document.getElementById("paid"+i).checked)return alert("No Wave payment confirmed. Cannot approve ❌");
+approved.push(pending[i]);pending.splice(i,1);save();render();showAdmin();alert("Approved ✅ Business live.");}
+function reject(i){pending.splice(i,1);save();showAdmin();}
+function removeBiz(i){approved.splice(i,1);save();render();showAdmin();}
 render();let s=new URLSearchParams(location.search).get("biz");if(s)openBiz(Number(s));
 </script></body></html>
